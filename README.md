@@ -8,7 +8,7 @@
 
 ## 第一步：构建桌面工具
 
-需要 macOS、Xcode Command Line Tools 和 Node.js 22+。零 npm 运行时依赖，不需要 API Key 或 `npm install`。
+需要 macOS、Xcode Command Line Tools 和 Node.js 26.8.1+。零 npm 运行时依赖，不需要 API Key 或 `npm install`。
 
 ```sh
 npm run build:macos -- --codex-root "$HOME/.codex/sessions" --codex-index "$HOME/.codex/session_index.jsonl"
@@ -155,4 +155,4 @@ npm run test:macos
 
 代码采用 [Apache License 2.0](LICENSE)，作者声明见 [NOTICE](NOTICE)。允许免费使用、修改及依许可证商业分发；请保留适用的许可与署名声明。第三方素材及发行边界见 [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES)。
 
-当前仓库用于私有发布准备，尚无独立安装包。奶蛙模型和动画图片随仓库保留，构建时自动打包，用户无需另行下载。奶蛙素材适用上游非商业条款，不属于 Apache-2.0 授权范围；公开发行前需核对改编素材再分发及角色权利范围。现有 JSON Mode 自定义功能保持不变，不新增资源皮肤包接口。
+当前仓库用于私有发布准备；可通过 `npm run package:macos` 生成 Apple Silicon 独立测试安装包，尚未正式公开发行。安装、路径隔离及签名范围见 [独立发行说明](docs/distribution.md)。奶蛙模型和动画图片随仓库保留，构建时自动打包，用户无需另行下载。奶蛙素材适用上游非商业条款，不属于 Apache-2.0 授权范围；公开发行前需核对改编素材再分发及角色权利范围。现有 JSON Mode 自定义功能保持不变，不新增资源皮肤包接口。

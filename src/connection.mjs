@@ -1,7 +1,10 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 
-export const connectionPath = fileURLToPath(new URL('../.ontheway/connection.json', import.meta.url));
+export const connectionPath = process.env.ONTHEWAY_CONNECTION_FILE
+  ? resolve(process.env.ONTHEWAY_CONNECTION_FILE)
+  : fileURLToPath(new URL('../.ontheway/connection.json', import.meta.url));
 
 export async function readConnection(path = connectionPath) {
   const connection = JSON.parse(await readFile(path, 'utf8'));

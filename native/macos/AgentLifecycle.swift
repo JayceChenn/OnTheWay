@@ -28,6 +28,37 @@ struct SharingConsent: Codable {
     }
 }
 
+struct Configuration: Decodable {
+    let node: String
+    let server: String
+    let connectionFile: String
+    let sessionFile: String?
+    let codexRoot: String?
+    let codexIndex: String?
+    var deployment: String? = nil
+
+    static func load(applicationURL: URL,
+                     home: URL = FileManager.default.homeDirectoryForCurrentUser,
+                     environment: [String: String] = ProcessInfo.processInfo.environment) throws -> Configuration {
+        let resources = applicationURL.appendingPathComponent("Contents/Resources")
+        let data = try Data(contentsOf: resources.appendingPathComponent("Configuration.json"))
+        struct Manifest: Decodable { let deployment: String? }
+        let manifest = try JSONDecoder().decode(Manifest.self, from: data)
+        if manifest.deployment == "bundled" {
+            let codexHome: URL
+            if let custom = environment["CODEX_HOME"], custom.hasPrefix("/") { codexHome = URL(fileURLWithPath: custom) }
+            else { codexHome = home.appendingPathComponent(".codex") }
+            return Configuration(node: resources.appendingPathComponent("runtime/node").path,
+                                 server: resources.appendingPathComponent("service/src/server.mjs").path,
+                                 connectionFile: home.appendingPathComponent("Library/Application Support/OnTheWay/runtime/connection.json").path,
+                                 sessionFile: nil, codexRoot: codexHome.appendingPathComponent("sessions").path,
+                                 codexIndex: codexHome.appendingPathComponent("session_index.jsonl").path,
+                                 deployment: "bundled")
+        }
+        guard manifest.deployment == nil else { throw CocoaError(.fileReadCorruptFile) }
+        return try JSONDecoder().decode(Configuration.self, from: data)
+    }
+}
 // No polling: launch notifications are distinct from focus/window changes. Closing
 // OnTheWay while a host stays open cannot trigger an immediate restart.
 struct AgentLaunchPolicy {
@@ -88,10 +119,7 @@ enum AgentAutoLaunch {
         }
     }
     static func launchSources(applicationURL: URL, settingsURL: URL = settingsURL) -> Set<String> {
-        struct LaunchConfiguration: Decodable { let connectionFile: String }
-        let configurationURL = applicationURL.appendingPathComponent("Contents/Resources/Configuration.json")
-        guard let data = try? Data(contentsOf: configurationURL),
-              let config = try? JSONDecoder().decode(LaunchConfiguration.self, from: data) else { return [] }
+        guard let config = try? Configuration.load(applicationURL: applicationURL) else { return [] }
         let consentURL = URL(fileURLWithPath: config.connectionFile).deletingLastPathComponent().appendingPathComponent("sharing.json")
         let allowed = SharingConsent.read(at: consentURL)?.allowedSources ?? []
         return readSources(at: settingsURL).intersection(allowed)

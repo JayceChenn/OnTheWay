@@ -5,13 +5,15 @@
   "description": "Local, evidence-aware progress companion for AI coding agents",
   "type": "module",
   "license": "Apache-2.0",
-  "engines": { "node": ">=22" },
+  "engines": { "node": ">=26.8.1" },
   "scripts": {
     "start": "node src/server.mjs",
     "demo": "node scripts/demo.mjs",
     "hooks": "node scripts/configure.mjs",
     "prepare:deepseek": "node scripts/prepare-deepseek.mjs",
     "build:macos": "node scripts/build-macos.mjs",
+    "package:macos": "node scripts/package-macos.mjs",
+    "test:standalone": "node scripts/test-standalone.mjs",
     "test:macos": "node scripts/test-macos.mjs",
     "test": "node --test tests/*.test.mjs",
     "check": "node scripts/check.mjs"

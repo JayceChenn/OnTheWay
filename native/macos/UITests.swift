@@ -2,6 +2,28 @@ import AppKit
 import QuartzCore
 
 @main struct UITests {
+    static func testPortableConfiguration() {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("portable-config-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let app = root.appendingPathComponent("Moved Apps/OnTheWay.app")
+        let resources = app.appendingPathComponent("Contents/Resources")
+        let home = root.appendingPathComponent("Fresh User")
+        try! FileManager.default.createDirectory(at: resources, withIntermediateDirectories: true)
+        try! Data(#"{"deployment":"bundled","schemaVersion":1}"#.utf8).write(to: resources.appendingPathComponent("Configuration.json"))
+        let config = try! Configuration.load(applicationURL: app, home: home, environment: [:])
+        precondition(config.node == resources.appendingPathComponent("runtime/node").path)
+        precondition(config.server == resources.appendingPathComponent("service/src/server.mjs").path)
+        precondition(config.connectionFile == home.appendingPathComponent("Library/Application Support/OnTheWay/runtime/connection.json").path)
+        precondition(config.codexRoot == home.appendingPathComponent(".codex/sessions").path && config.sessionFile == nil)
+        let custom = try! Configuration.load(applicationURL: app, home: home, environment: ["CODEX_HOME": "/custom/codex"])
+        precondition(custom.codexRoot == "/custom/codex/sessions")
+        precondition(AgentAutoLaunch.launchSources(applicationURL: app, settingsURL: root.appendingPathComponent("missing-launch.json")).isEmpty)
+        let legacy = ["node": "/dev/node", "server": "/dev/src/server.mjs", "connectionFile": "/dev/connection.json"]
+        try! JSONEncoder().encode(legacy).write(to: resources.appendingPathComponent("Configuration.json"))
+        precondition(try! Configuration.load(applicationURL: app).node == "/dev/node", "Development configuration remains supported")
+        print("Portable native configuration and development compatibility tests passed.")
+    }
+
     static func testConsentGate() {
         let suite = "dev.ontheway.consent-test.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suite)!
@@ -52,7 +74,7 @@ import QuartzCore
         let bundle = directory.appendingPathComponent("Test.app")
         let resources = bundle.appendingPathComponent("Contents/Resources")
         try! FileManager.default.createDirectory(at: resources, withIntermediateDirectories: true)
-        let config = ["connectionFile": directory.appendingPathComponent("connection.json").path]
+        let config = ["connectionFile": directory.appendingPathComponent("connection.json").path, "node": "unused", "server": "unused"]
         try! JSONEncoder().encode(config).write(to: resources.appendingPathComponent("Configuration.json"))
         let consent = directory.appendingPathComponent("sharing.json")
         for decision in [false, true] {
@@ -107,6 +129,7 @@ import QuartzCore
             return
         }
         L10n.preferences = nil
+        testPortableConfiguration()
         testConsentGate()
         SkinTests.run()
         if CommandLine.arguments.contains("--dashboard-only") {

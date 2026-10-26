@@ -153,14 +153,6 @@ final class AnimatedProgressView: NSView {
     }
 }
 
-struct Configuration: Decodable {
-    let node: String
-    let server: String
-    let connectionFile: String
-    let sessionFile: String?
-    let codexRoot: String?
-    let codexIndex: String?
-}
 struct Connection: Decodable { let url: String }
 struct SourceReadiness: Decodable, Equatable {
     let status: String
@@ -1586,8 +1578,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         NSApp.setActivationPolicy(.regular)
         observesStartup = true
         // Resolve consent before creating panels or registering any login item.
-        if let url = Bundle.main.url(forResource: "Configuration", withExtension: "json"),
-           let data = try? Data(contentsOf: url) { config = try? JSONDecoder().decode(Configuration.self, from: data) }
+        config = try? Configuration.load(applicationURL: Bundle.main.bundleURL)
         reconcileAuthorizationOnLaunch()
         taskStream.onSnapshot = { [weak self] snapshot in self?.receive(snapshot) }
         makeMenu()
@@ -1604,14 +1595,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             })
         }
         do {
-            guard let url = Bundle.main.url(forResource: "Configuration", withExtension: "json") else { throw CocoaError(.fileNoSuchFile) }
-            config = try JSONDecoder().decode(Configuration.self, from: Data(contentsOf: url))
+            config = try Configuration.load(applicationURL: Bundle.main.bundleURL)
             try startService()
             poll()
             if shouldRequestSharing(background: CommandLine.arguments.contains("--background")) {
                 DispatchQueue.main.async { [weak self] in self?.configureSharing() }
             }
-        } catch { showError("本地服务启动失败，请检查项目路径") }
+        } catch { showError(L10n.t("本地服务启动失败，请检查应用是否完整及文件访问权限。", "The local service could not start. Check the app installation and file access permissions.")) }
         if wantsMainWindow || Self.opensMainWindow(arguments: CommandLine.arguments) { showMainWindow() }
     }
 
@@ -1927,7 +1917,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if let index = config.codexIndex { arguments += ["--codex-index", index] }
         process.arguments = arguments
         var environment = ProcessInfo.processInfo.environment
-        environment["ONTHEWAY_PORT"] = "4318"
+        environment["ONTHEWAY_PORT"] = config.deployment == "bundled" ? "0" : "4318"
+        environment["ONTHEWAY_CONNECTION_FILE"] = config.connectionFile
+        if config.deployment == "bundled" {
+            for key in ["NODE_OPTIONS", "NODE_PATH", "NODE_V8_COVERAGE"] { environment.removeValue(forKey: key) }
+            process.currentDirectoryURL = URL(fileURLWithPath: config.server).deletingLastPathComponent()
+        }
         process.environment = environment
         process.standardOutput = FileHandle.nullDevice
         process.standardError = FileHandle.nullDevice

@@ -1,4 +1,5 @@
 import { createServer } from 'node:http';
+import { realpathSync } from 'node:fs';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { readFile, mkdir, writeFile, unlink } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -196,9 +197,11 @@ export async function startServer({ port = 4318, path = connectionPath, codex = 
   } };
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+// macOS temporary/install paths may resolve through /var -> /private/var.
+const mainPath = process.argv[1] && (() => { try { return realpathSync(process.argv[1]); } catch { return undefined; } })();
+if (mainPath === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.ONTHEWAY_PORT || 4318);
-  if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid ONTHEWAY_PORT');
+  if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error('Invalid ONTHEWAY_PORT');
   try {
     const option = name => { const i = process.argv.indexOf(name); return i < 0 ? undefined : process.argv[i + 1]; };
     const selected = option('--codex-session');

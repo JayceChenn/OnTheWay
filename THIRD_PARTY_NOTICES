@@ -35,7 +35,7 @@ adapted renders and any required character permissions. The upstream terms
 are not an unrestricted open-source asset license. Do not describe the entire
 asset-inclusive distribution as exclusively Apache-2.0 licensed.
 
-No Node.js runtime is bundled in this source repository. When preparing the
-standalone app, include the notices required by the chosen runtime and any
-other redistributed dependencies. No third-party viewer/Three.js code from
+No Node.js binary is committed to this source repository. Standalone builds
+bundle the official Node.js runtime and its full LICENSE in
+Contents/Resources/runtime/LICENSE-Node.txt, including its dependency notices. No third-party viewer/Three.js code from
 the original model preview is bundled here.
