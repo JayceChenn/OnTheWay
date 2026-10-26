@@ -40,24 +40,6 @@ OnTheWay 将分散在不同 Agent 中的任务汇总到一个页面，也可以�
 
 **支持 Apple Silicon Mac，macOS 13.5 或更新版本。**
 
-### 终端安装
-
-复制以下命令到终端，即可下载最新正式发行的安装包，完成校验后安装到 `~/Applications` 并打开应用。无需管理员密码、Homebrew 或 Node.js；已有安装不会被覆盖。
-
-```sh
-(
-  set -e
-  ontheway_installer="$(mktemp -t ontheway-install)"
-  trap 'rm -f "$ontheway_installer"' EXIT
-  curl -fsSL --proto '=https' --proto-redir '=https' \
-    https://raw.githubusercontent.com/JayceChenn/OnTheWay/main/scripts/install-macos.sh \
-    -o "$ontheway_installer"
-  /bin/bash "$ontheway_installer"
-)
-```
-
-安装脚本会保留 macOS 安全检查，不修改任务共享授权。首次打开后，由你选择允许读取哪些 Agent。脚本源码见 [install-macos.sh](scripts/install-macos.sh)。
-
 ### 让 Agent 帮你安装
 
 将下面的指令直接复制给具备本机操作权限的 **Codex、Claude 或 DeepSeek Harness**，让 Agent 帮你完成安装并引导配置：
@@ -78,6 +60,24 @@ OnTheWay 将分散在不同 Agent 中的任务汇总到一个页面，也可以�
 运行时和内置 Mode 已随应用打包，无需安装 Node.js、配置 MCP 或提供 API Key。
 
 点击 Dock 图标打开主页面；顶部菜单栏可快速选择 Agent、切换 Mode，以及显示或隐藏浮窗。
+
+### 终端安装
+
+复制以下命令到终端，即可下载最新正式发行的安装包，完成校验后安装到 `~/Applications` 并打开应用。无需管理员密码、Homebrew 或 Node.js；已有安装不会被覆盖。
+
+```sh
+(
+  set -e
+  ontheway_installer="$(mktemp -t ontheway-install)"
+  trap 'rm -f "$ontheway_installer"' EXIT
+  curl -fsSL --proto '=https' --proto-redir '=https' \
+    https://raw.githubusercontent.com/JayceChenn/OnTheWay/main/scripts/install-macos.sh \
+    -o "$ontheway_installer"
+  /bin/bash "$ontheway_installer"
+)
+```
+
+安装脚本会保留 macOS 安全检查，不修改任务共享授权。首次打开后，由你选择允许读取哪些 Agent。脚本源码见 [install-macos.sh](scripts/install-macos.sh)。
 
 <a id="how-it-works"></a>
 

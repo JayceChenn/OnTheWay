@@ -40,24 +40,6 @@ OnTheWay brings tasks from different Agents into one dashboard, with compact com
 
 **Apple Silicon Mac with macOS 13.5 or later.**
 
-### Install from Terminal
-
-Copy this command into Terminal to download the latest published release, verify it, install it in `~/Applications`, and open the app. No administrator password, Homebrew, or Node.js is required. Existing installations are left unchanged.
-
-```sh
-(
-  set -e
-  ontheway_installer="$(mktemp -t ontheway-install)"
-  trap 'rm -f "$ontheway_installer"' EXIT
-  curl -fsSL --proto '=https' --proto-redir '=https' \
-    https://raw.githubusercontent.com/JayceChenn/OnTheWay/main/scripts/install-macos.sh \
-    -o "$ontheway_installer"
-  /bin/bash "$ontheway_installer"
-)
-```
-
-The installer preserves macOS security checks and does not change task-sharing permissions. Choose which Agents to authorize when the app first opens. See the [installer source](scripts/install-macos.sh).
-
 ### Ask your Agent to install it
 
 Copy this prompt into **Codex, Claude, or DeepSeek Harness** with permission to operate on your Mac. Your Agent can install the app and guide you through setup:
@@ -78,6 +60,24 @@ Finally, verify that the app is installed and opens successfully. If no publishe
 The runtime and built-in Modes are included. No Node.js installation, MCP configuration, or API key is required.
 
 Click the Dock icon to open the dashboard. Use the menu bar to select Agents, switch Modes, and show or hide companion windows.
+
+### Install from Terminal
+
+Copy this command into Terminal to download the latest published release, verify it, install it in `~/Applications`, and open the app. No administrator password, Homebrew, or Node.js is required. Existing installations are left unchanged.
+
+```sh
+(
+  set -e
+  ontheway_installer="$(mktemp -t ontheway-install)"
+  trap 'rm -f "$ontheway_installer"' EXIT
+  curl -fsSL --proto '=https' --proto-redir '=https' \
+    https://raw.githubusercontent.com/JayceChenn/OnTheWay/main/scripts/install-macos.sh \
+    -o "$ontheway_installer"
+  /bin/bash "$ontheway_installer"
+)
+```
+
+The installer preserves macOS security checks and does not change task-sharing permissions. Choose which Agents to authorize when the app first opens. See the [installer source](scripts/install-macos.sh).
 
 <a id="how-it-works"></a>
 
