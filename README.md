@@ -93,8 +93,7 @@ OnTheWay 在获得授权后，读取对应 Agent 已有的本机记录，根据�
 
 ## 一个页面，多个 Agent
 
-<!-- SHOWCASE: main-window — 后续替换为真实主页面截图，使用脱敏或合成任务。 -->
-> **主页面截图 · 展示素材待补充**
+![OnTheWay 主页面：按 Agent 分区展示任务进度与等待输入状态](docs/assets/showcase/dashboard-zh.png)
 
 | 功能 | 说明 |
 | --- | --- |
@@ -118,17 +117,17 @@ OnTheWay 在获得授权后，读取对应 Agent 已有的本机记录，根据�
 
 进度不必只有一种样子。
 
-<!-- SHOWCASE: mode-gallery — 后续在下表逐项加入统一尺寸、浅色背景的正式绘制器动态预览。 -->
+以下为真实应用界面录制，使用演示任务与加速进度展示各款 Mode。
 
 | Mode | 表现 | 动态预览 |
 | --- | --- | --- |
-| **经典** | 简洁轨道与轻微扫光，清晰而克制。 | 待补充 |
-| **吃豆** | 橙红色吃豆人逐个吃掉移动的黄豆。 | 待补充 |
-| **律动** | 音柱随进度逐根着色，已完成区域持续跳动。 | 待补充 |
-| **流光** | 蓝青、紫粉与浅金逐渐交融，光效随进度增强。 | 待补充 |
-| **奶蛙** | 奶蛙抬腿摆臂向前跑动，进度停滞时扶肚站立。 | 待补充 |
-| **螺旋** | 蓝橙 DNA 双链随进度延展，持续旋转。 | 待补充 |
-| **心电** | 高低错落的绿色脉冲持续左移，未完成区域保持平直。 | 待补充 |
+| **经典** | 简洁轨道与轻微扫光，清晰而克制。 | <img src="docs/assets/showcase/mode-classic.gif" width="420" alt="经典 Mode"> |
+| **吃豆** | 橙红色吃豆人逐个吃掉移动的黄豆。 | <img src="docs/assets/showcase/mode-pacman.gif" width="420" alt="吃豆 Mode"> |
+| **律动** | 音柱随进度逐根着色，已完成区域持续跳动。 | <img src="docs/assets/showcase/mode-dj.gif" width="420" alt="律动 Mode"> |
+| **流光** | 蓝青、紫粉与浅金逐渐交融，光效随进度增强。 | <img src="docs/assets/showcase/mode-flow.gif" width="420" alt="流光 Mode"> |
+| **奶蛙** | 奶蛙抬腿摆臂向前跑动，进度停滞时扶肚站立。 | <img src="docs/assets/showcase/mode-milkfrog.gif" width="420" alt="奶蛙 Mode"> |
+| **螺旋** | 蓝橙 DNA 双链随进度延展，持续旋转。 | <img src="docs/assets/showcase/mode-dna.gif" width="420" alt="螺旋 Mode"> |
+| **心电** | 高低错落的绿色脉冲持续左移，未完成区域保持平直。 | <img src="docs/assets/showcase/mode-ecg.gif" width="420" alt="心电 Mode"> |
 
 切换 Mode 不会重置进度，所选外观同步应用于主页面和浮窗。
 

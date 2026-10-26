@@ -15,6 +15,7 @@ Relevant files in this project:
   skins/source/naiwa-run.blend
   skins/assets/milkfrog/idle.png
   skins/assets/milkfrog/run-00.png through run-23.png
+  docs/assets/showcase/mode-milkfrog.gif
 
 OnTheWay adapted the supplied static model with a running rig, animation,
 lighting, and transparent rendered frames. The original model and derived

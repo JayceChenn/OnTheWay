@@ -93,8 +93,7 @@ With your permission, OnTheWay reads an Agent's existing local records and estim
 
 ## One dashboard, multiple Agents
 
-<!-- SHOWCASE: main-window — Replace with a real dashboard screenshot using synthetic or redacted tasks. -->
-> **Dashboard screenshot · Coming soon**
+![OnTheWay dashboard with task progress and input requests grouped by Agent](docs/assets/showcase/dashboard-en.png)
 
 | Feature | What it does |
 | --- | --- |
@@ -118,17 +117,17 @@ With your permission, OnTheWay reads an Agent's existing local records and estim
 
 Progress can take more than one form.
 
-<!-- SHOWCASE: mode-gallery — Add uniformly sized previews from the production renderers on a light background. -->
+Recorded from the native app using demonstration tasks and accelerated progress to showcase each Mode.
 
 | Mode | Appearance | Animated preview |
 | --- | --- | --- |
-| **Classic · 经典** | A clean track with a subtle sweep of light. | Coming soon |
-| **Pac-Man · 吃豆** | An orange-red Pac-Man eats moving yellow pellets one by one. | Coming soon |
-| **Rhythm · 律动** | Bars light up as progress advances, with the completed section continuing to pulse. | Coming soon |
-| **Flow · 流光** | Blue, cyan, purple, pink, and pale gold blend together as the glow builds with progress. | Coming soon |
-| **Milk Frog · 奶蛙** | Milk Frog runs with swinging arms and lifting knees, resting with its hands on its belly when progress stops advancing. | Coming soon |
-| **Helix · 螺旋** | A rotating blue-and-orange DNA double helix extends with progress. | Coming soon |
-| **ECG · 心电** | Green pulses of varied heights flow left, while the unfinished section stays flat. | Coming soon |
+| **Classic · 经典** | A clean track with a subtle sweep of light. | <img src="docs/assets/showcase/mode-classic.gif" width="420" alt="Classic Mode"> |
+| **Pac-Man · 吃豆** | An orange-red Pac-Man eats moving yellow pellets one by one. | <img src="docs/assets/showcase/mode-pacman.gif" width="420" alt="Pac-Man Mode"> |
+| **Rhythm · 律动** | Bars light up as progress advances, with the completed section continuing to pulse. | <img src="docs/assets/showcase/mode-dj.gif" width="420" alt="Rhythm Mode"> |
+| **Flow · 流光** | Blue, cyan, purple, pink, and pale gold blend together as the glow builds with progress. | <img src="docs/assets/showcase/mode-flow.gif" width="420" alt="Flow Mode"> |
+| **Milk Frog · 奶蛙** | Milk Frog runs with swinging arms and lifting knees, resting with its hands on its belly when progress stops advancing. | <img src="docs/assets/showcase/mode-milkfrog.gif" width="420" alt="Milk Frog Mode"> |
+| **Helix · 螺旋** | A rotating blue-and-orange DNA double helix extends with progress. | <img src="docs/assets/showcase/mode-dna.gif" width="420" alt="Helix Mode"> |
+| **ECG · 心电** | Green pulses of varied heights flow left, while the unfinished section stays flat. | <img src="docs/assets/showcase/mode-ecg.gif" width="420" alt="ECG Mode"> |
 
 Switching Modes preserves current progress and applies the selected appearance to both the dashboard and companion windows.
 
