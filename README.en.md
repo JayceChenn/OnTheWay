@@ -40,6 +40,37 @@ OnTheWay brings tasks from different Agents into one dashboard, with compact com
 
 **Apple Silicon Mac with macOS 13.5 or later.**
 
+### Install from Terminal
+
+Copy this command into Terminal to download the latest published release, verify it, install it in `~/Applications`, and open the app. No administrator password, Homebrew, or Node.js is required. Existing installations are left unchanged.
+
+```sh
+(
+  set -e
+  ontheway_installer="$(mktemp -t ontheway-install)"
+  trap 'rm -f "$ontheway_installer"' EXIT
+  curl -fsSL --proto '=https' --proto-redir '=https' \
+    https://raw.githubusercontent.com/JayceChenn/OnTheWay/main/scripts/install-macos.sh \
+    -o "$ontheway_installer"
+  /bin/bash "$ontheway_installer"
+)
+```
+
+The installer preserves macOS security checks and does not change task-sharing permissions. Choose which Agents to authorize when the app first opens. See the [installer source](scripts/install-macos.sh).
+
+### Ask your Agent to install it
+
+Copy this prompt into **Codex, Claude, or DeepSeek Harness** with permission to operate on your Mac. Your Agent can install the app and guide you through setup:
+
+```text
+Please install OnTheWay from its official repository: https://github.com/JayceChenn/OnTheWay.
+First read the repository README and scripts/install-macos.sh, check that my Mac meets the requirements, then use that script to install the latest published release. Use only official release assets and preserve checksum verification and macOS security checks. If the app is already installed, leave the installation and settings unchanged.
+Open OnTheWay afterward and guide me through selecting authorized Agents, companion windows, and launch-with-Agent settings. I will confirm task-sharing permissions in the app myself; do not grant consent on my behalf or edit permission files.
+Finally, verify that the app is installed and opens successfully. If no published installer is available, permissions are missing, or an error occurs, tell me clearly.
+```
+
+### Install manually
+
 1. Download OnTheWay from [Releases](https://github.com/JayceChenn/OnTheWay/releases) and drag it into Applications.
 2. Open the app and choose which Agents may share task information.
 3. Start a task in an authorized Agent and view its progress in the dashboard or companion window.

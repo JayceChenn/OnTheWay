@@ -40,6 +40,37 @@ OnTheWay 将分散在不同 Agent 中的任务汇总到一个页面，也可以�
 
 **支持 Apple Silicon Mac，macOS 13.5 或更新版本。**
 
+### 终端安装
+
+复制以下命令到终端，即可下载最新正式发行的安装包，完成校验后安装到 `~/Applications` 并打开应用。无需管理员密码、Homebrew 或 Node.js；已有安装不会被覆盖。
+
+```sh
+(
+  set -e
+  ontheway_installer="$(mktemp -t ontheway-install)"
+  trap 'rm -f "$ontheway_installer"' EXIT
+  curl -fsSL --proto '=https' --proto-redir '=https' \
+    https://raw.githubusercontent.com/JayceChenn/OnTheWay/main/scripts/install-macos.sh \
+    -o "$ontheway_installer"
+  /bin/bash "$ontheway_installer"
+)
+```
+
+安装脚本会保留 macOS 安全检查，不修改任务共享授权。首次打开后，由你选择允许读取哪些 Agent。脚本源码见 [install-macos.sh](scripts/install-macos.sh)。
+
+### 让 Agent 帮你安装
+
+将下面的指令直接复制给具备本机操作权限的 **Codex、Claude 或 DeepSeek Harness**，让 Agent 帮你完成安装并引导配置：
+
+```text
+请帮我安装 OnTheWay，官方仓库：https://github.com/JayceChenn/OnTheWay。
+先阅读仓库 README 和 scripts/install-macos.sh，确认我的 Mac 符合系统要求，再使用该脚本安装最新正式发行的应用。只使用官方仓库的安装包，保留文件校验和 macOS 安全检查；若已安装，保留现有应用与配置。
+安装后打开 OnTheWay，引导我选择要授权的 Agent、浮窗和伴随启动设置。任务共享授权由我本人在应用中确认，不要代替我授权或修改授权文件。
+最后核对应用是否成功安装和启动；如果没有可用的正式安装包、权限不足或遇到错误，请如实告诉我。
+```
+
+### 手动安装
+
 1. 从 [Releases](https://github.com/JayceChenn/OnTheWay/releases) 下载 OnTheWay，将应用拖入「应用程序」。
 2. 打开应用，选择允许共享任务信息的 Agent。
 3. 在对应 Agent 中开始任务，查看主页面或浮窗中的进度。
