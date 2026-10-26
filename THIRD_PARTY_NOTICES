@@ -16,6 +16,7 @@ Relevant files in this project:
   skins/assets/milkfrog/idle.png
   skins/assets/milkfrog/run-00.png through run-23.png
   docs/assets/showcase/mode-milkfrog.gif
+  docs/assets/showcase/ontheway-demo.mp4 (Milk Frog segment)
 
 OnTheWay adapted the supplied static model with a running rig, animation,
 lighting, and transparent rendered frames. The original model and derived
@@ -27,6 +28,14 @@ OnTheWay code does not grant commercial rights to the model or character.
 The upstream license does not grant character, trademark or other third-party
 rights. The author/name credit above identifies the model repository, not an
 assertion that its author owns all character rights.
+
+Product demo audio — NOT Apache-2.0
+----------------------------------
+docs/assets/showcase/ontheway-demo.mp4 incorporates House Vibez by Lily J
+and three Mixkit sound effects. These retain the applicable Mixkit Music
+and Sound Effects licenses: https://mixkit.co/license/
+Track names and source URLs are listed in docs/assets/showcase/README.md.
+No standalone audio files are redistributed in this repository.
 
 Private release preparation
 ---------------------------

@@ -29,10 +29,11 @@ OnTheWay 将分散在不同 Agent 中的任务汇总到一个页面，也可以�
 
 ## 产品演示
 
-<!-- SHOWCASE: product-demo — 后续替换为宽幅封面与视频播放链接。 -->
-> **产品演示视频 · 展示素材待补充**
->
-> 多 Agent 并行、浮窗跟随、任务排序、等待输入，以及不同 Mode 的实际效果。
+[![观看 OnTheWay 产品演示](docs/assets/showcase/ontheway-demo-poster.png)](docs/assets/showcase/ontheway-demo.mp4)
+
+**[▶ 观看产品演示 · 55 秒](docs/assets/showcase/ontheway-demo.mp4)**
+
+多 Agent 并行、浮窗跟随与沿边拖动、任务排序、等待输入，以及不同 Mode 的实际效果。视频使用真实应用界面与演示任务，进度经加速展示。
 
 <a id="quick-start"></a>
 

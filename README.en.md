@@ -29,10 +29,11 @@ OnTheWay brings tasks from different Agents into one dashboard, with compact com
 
 ## Product demo
 
-<!-- SHOWCASE: product-demo — Replace with a wide cover image and video playback link. -->
-> **Product demo video · Coming soon**
->
-> Multiple Agents, companion windows, task ordering, input requests, and progress bar Modes in action.
+[![Watch the OnTheWay product demo](docs/assets/showcase/ontheway-demo-poster.png)](docs/assets/showcase/ontheway-demo.mp4)
+
+**[▶ Watch the product demo · 55 seconds](docs/assets/showcase/ontheway-demo.mp4)**
+
+See multiple Agents, companion windows that follow and move along window edges, task ordering, input requests, and progress bar Modes in action. Recorded from the real app with demonstration tasks and accelerated progress. The video uses Chinese interface text and captions.
 
 <a id="quick-start"></a>
 
