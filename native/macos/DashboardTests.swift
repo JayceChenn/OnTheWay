@@ -76,6 +76,34 @@ enum DashboardTests {
         let previousLanguageDefaults = L10n.preferences
         L10n.preferences = defaults
         defer { L10n.preferences = previousLanguageDefaults; defaults.removePersistentDomain(forName: suite) }
+        // Exercise AppKit's actual text sizing in both languages and at narrow
+        // and wide widths. Waiting must not shift either end of the progress bar.
+        let badgeWindow = NSWindow(contentRect: NSRect(x: 100, y: 100, width: 340, height: 90), styleMask: [.borderless], backing: .buffered, defer: false)
+        let badgeCell = DashboardTaskCell(frame: .zero)
+        badgeWindow.contentView = badgeCell
+        for language in ["zh-Hans", "en"] {
+            defaults.set(language, forKey: "language.v1")
+            for width: CGFloat in [340, 700] {
+                badgeWindow.setContentSize(NSSize(width: width, height: 90))
+                badgeCell.update(task("badge", status: "running", percent: 42), animate: false)
+                badgeCell.layoutSubtreeIfNeeded()
+                let runningBar = badgeCell.bar.frame
+                badgeCell.update(task("badge", status: "waiting", percent: 42), animate: false)
+                badgeCell.layoutSubtreeIfNeeded()
+                let label = badgeCell.waitingLabel.frame
+                let badge = badgeCell.waiting.bounds
+                precondition(badgeCell.waitingLabel.stringValue == (language == "en" ? "Input needed" : "等待输入"))
+                precondition(!badgeCell.waiting.isHidden && badgeCell.value.isHidden)
+                precondition(abs(label.midX - badge.midX) < 0.5 && abs(label.midY - badge.midY) < 0.5, "Waiting text must be centered in both languages")
+                precondition(badge.contains(label) && label.height < badge.height, "Text must fit with vertical padding: \(language), label \(label), badge \(badge)")
+                precondition(label.minX >= 6 && badge.maxX - label.maxX >= 6, "Both languages need horizontal padding")
+                precondition(badgeCell.bar.frame == runningBar, "Waiting labels must not change progress alignment")
+                badgeCell.update(task("badge", status: "running", percent: 42), animate: false)
+                precondition(badgeCell.waiting.isHidden && !badgeCell.value.isHidden)
+            }
+        }
+        badgeWindow.close()
+        defaults.set("zh-Hans", forKey: "language.v1")
         let owner = AppDelegate(preferences: defaults, defaultSources: ["codex"])
         owner.consentReader = { SharingConsent(version: 1, sources: Array(DesktopAgent.sources), decided: true) }
         owner.readAutoLaunchSources = { [] }

@@ -76,8 +76,11 @@ final class DashboardTaskCell: NSTableCellView {
     let title = NSTextField(labelWithString: "")
     let context = NSTextField(labelWithString: "")
     let value = NSTextField(labelWithString: "")
-    let waiting = NSTextField(labelWithString: "等待输入")
+    let waiting = NSView()
+    let waitingLabel = NSTextField(labelWithString: "等待输入")
     let bar = AnimatedProgressView(frame: .zero)
+    private var waitingWidth: NSLayoutConstraint!
+    private var valueWidth: NSLayoutConstraint!
     private var identity: String?
     var task: TaskSnapshot?
     var onFull: ((TaskSnapshot) -> Void)?
@@ -91,22 +94,32 @@ final class DashboardTaskCell: NSTableCellView {
         context.font = .systemFont(ofSize: 11); context.textColor = .secondaryLabelColor
         value.font = .monospacedDigitSystemFont(ofSize: 12, weight: .medium)
         value.alignment = .right
-        waiting.font = .systemFont(ofSize: 11, weight: .medium)
-        waiting.textColor = .white; waiting.alignment = .center
+        waitingLabel.font = .systemFont(ofSize: 11, weight: .medium)
+        waitingLabel.textColor = .white; waitingLabel.alignment = .center
         waiting.wantsLayer = true; waiting.layer?.backgroundColor = NSColor.systemBlue.cgColor
         waiting.layer?.cornerRadius = 6
+        // Keep the text at its intrinsic height; a fixed-height NSTextField
+        // centers horizontally but draws its text at the top of the badge.
+        waitingLabel.translatesAutoresizingMaskIntoConstraints = false
+        waiting.addSubview(waitingLabel)
+        NSLayoutConstraint.activate([
+            waitingLabel.centerXAnchor.constraint(equalTo: waiting.centerXAnchor),
+            waitingLabel.centerYAnchor.constraint(equalTo: waiting.centerYAnchor)
+        ])
         bar.dashboardStyle = true
         let separator = NSBox(); separator.boxType = .separator
         for view in [title, context, value, waiting, bar, separator] {
             view.translatesAutoresizingMaskIntoConstraints = false; addSubview(view)
         }
+        waitingWidth = waiting.widthAnchor.constraint(equalToConstant: 72)
+        valueWidth = value.widthAnchor.constraint(equalToConstant: 78)
         NSLayoutConstraint.activate([
             title.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 2),
             title.topAnchor.constraint(equalTo: topAnchor, constant: 15),
             title.trailingAnchor.constraint(lessThanOrEqualTo: value.leadingAnchor, constant: -18),
             value.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -2),
-            value.widthAnchor.constraint(equalToConstant: 78), value.centerYAnchor.constraint(equalTo: title.centerYAnchor),
-            waiting.trailingAnchor.constraint(equalTo: value.trailingAnchor), waiting.widthAnchor.constraint(equalToConstant: 72),
+            valueWidth, value.centerYAnchor.constraint(equalTo: title.centerYAnchor),
+            waiting.trailingAnchor.constraint(equalTo: value.trailingAnchor), waitingWidth,
             waiting.heightAnchor.constraint(equalToConstant: 22), waiting.centerYAnchor.constraint(equalTo: title.centerYAnchor),
             context.leadingAnchor.constraint(equalTo: title.leadingAnchor), context.topAnchor.constraint(equalTo: title.bottomAnchor, constant: 5),
             context.trailingAnchor.constraint(lessThanOrEqualTo: trailingAnchor),
@@ -126,7 +139,11 @@ final class DashboardTaskCell: NSTableCellView {
         title.stringValue = task.title; title.toolTip = task.title
         let agent = DesktopAgent.choices.first { $0.0 == task.source }?.1 ?? task.source
         let state = L10n.status(task.status)
-        waiting.stringValue = L10n.t("等待输入")
+        waitingLabel.stringValue = L10n.t("等待输入")
+        // Include the text cell's insets as well as visible padding; AppKit can
+        // refine the intrinsic width after resolving the localized font.
+        waitingWidth.constant = max(72, ceil(waitingLabel.intrinsicContentSize.width) + 20)
+        valueWidth.constant = max(78, waitingWidth.constant)
         context.stringValue = "\(agent) · \(state)"
         waiting.isHidden = task.status != "waiting"; value.isHidden = !waiting.isHidden
         let changed = identity != task.roundIdentity
