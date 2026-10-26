@@ -29,11 +29,32 @@ OnTheWay brings tasks from different Agents into one dashboard, with compact com
 
 ## Product demo
 
-[![Watch the OnTheWay product demo](docs/assets/showcase/ontheway-demo-poster.png)](docs/assets/showcase/ontheway-demo.mp4)
+These four GIFs present the complete 55-second demo in sequence; each loops independently. Recorded from the real app with demonstration tasks and accelerated progress. Interface text and captions are in Chinese.
 
-**[▶ Watch the product demo · 55 seconds](docs/assets/showcase/ontheway-demo.mp4)**
+**01 · Multiple Agents, multiple tasks**
 
-See multiple Agents, companion windows that follow and move along window edges, task ordering, input requests, and progress bar Modes in action. Recorded from the real app with demonstration tasks and accelerated progress. The video uses Chinese interface text and captions.
+![Parallel Agent tasks and the current conversation](docs/assets/showcase/demo-01-parallel.gif)
+
+**02 · Follows your work window**
+
+![Resize the Agent window, then drag its companion window along the edge to the right side](docs/assets/showcase/demo-02-follow.gif)
+
+**03 · Reorder tasks, spot input requests**
+
+![Drag tasks to reorder them and see the waiting-for-input indicator](docs/assets/showcase/demo-03-organize.gif)
+
+**04 · One progress, many expressions**
+
+![Continuous progress across Classic, Pac-Man, Milk Frog, Rhythm, and Flow Modes](docs/assets/showcase/demo-04-modes.gif)
+
+<details>
+<summary>Full video and cover</summary>
+
+[![OnTheWay product demo cover](docs/assets/showcase/ontheway-demo-poster.png)](docs/assets/showcase/ontheway-demo.mp4)
+
+[Download the full video (55 seconds, with music and sound effects)](docs/assets/showcase/ontheway-demo.mp4?raw=true)
+
+</details>
 
 <a id="quick-start"></a>
 

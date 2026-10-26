@@ -29,11 +29,32 @@ OnTheWay 将分散在不同 Agent 中的任务汇总到一个页面，也可以�
 
 ## 产品演示
 
-[![观看 OnTheWay 产品演示](docs/assets/showcase/ontheway-demo-poster.png)](docs/assets/showcase/ontheway-demo.mp4)
+以下四段动图按顺序呈现完整的 55 秒产品演示，每段独立循环。使用真实应用界面与演示任务，进度经加速展示。
 
-**[▶ 观看产品演示 · 55 秒](docs/assets/showcase/ontheway-demo.mp4)**
+**01 · 多 Agent，多项任务**
 
-多 Agent 并行、浮窗跟随与沿边拖动、任务排序、等待输入，以及不同 Mode 的实际效果。视频使用真实应用界面与演示任务，进度经加速展示。
+![多 Agent 并行与当前对话任务](docs/assets/showcase/demo-01-parallel.gif)
+
+**02 · 跟随工作窗口**
+
+![调整 Agent 窗口大小，浮窗跟随，并沿窗口边缘拖到右侧](docs/assets/showcase/demo-02-follow.gif)
+
+**03 · 自由排序，识别等待**
+
+![拖动任务调整顺序，并查看等待输入提示](docs/assets/showcase/demo-03-organize.gif)
+
+**04 · 同一份进度，多种呈现**
+
+![进度连续推进，依次展示经典、吃豆、奶蛙、律动和流光 Mode](docs/assets/showcase/demo-04-modes.gif)
+
+<details>
+<summary>完整视频与封面</summary>
+
+[![OnTheWay 产品演示封面](docs/assets/showcase/ontheway-demo-poster.png)](docs/assets/showcase/ontheway-demo.mp4)
+
+[下载完整视频（55 秒，含配乐与音效）](docs/assets/showcase/ontheway-demo.mp4?raw=true)
+
+</details>
 
 <a id="quick-start"></a>
 

@@ -17,6 +17,7 @@ Relevant files in this project:
   skins/assets/milkfrog/run-00.png through run-23.png
   docs/assets/showcase/mode-milkfrog.gif
   docs/assets/showcase/ontheway-demo.mp4 (Milk Frog segment)
+  docs/assets/showcase/demo-04-modes.gif (Milk Frog segment)
 
 OnTheWay adapted the supplied static model with a running rig, animation,
 lighting, and transparent rendered frames. The original model and derived
