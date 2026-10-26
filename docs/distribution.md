@@ -6,7 +6,7 @@
 - Node.js 26.12.1、后台服务、诊断页面和七款 Mode 的资源均随 App 打包。
 - 奶蛙的模型不进入 App；25 张运行图片和上游非商业许可进入 App。代码的 Apache-2.0 许可不改变素材许可。
 - 用户不需要 Node、Homebrew、Xcode 或本项目源码。
-- 当前没有 Developer ID 证书，生成的是 ad-hoc 签名的独立测试包，未通过 Apple 公证。不是 Mac App Store 包，也不能承诺下载后没有 Gatekeeper 提示。
+- 此流程用于 Mac App Store 之外的直接分发；正式发行遵循下方签名、公证流程。
 
 ## 构建
 

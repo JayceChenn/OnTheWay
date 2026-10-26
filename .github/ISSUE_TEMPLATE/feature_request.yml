@@ -1,0 +1,21 @@
+name: 功能建议 / Feature request
+description: 分享使用场景、界面或 Mode 改进建议。
+title: '[Feature] '
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: 你想解决什么问题？ / What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望的体验 / Proposed experience
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: 补充说明 / Additional context
+      description: 如涉及素材，请提供来源与许可，不要上传未获授权的素材。

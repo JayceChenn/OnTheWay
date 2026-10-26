@@ -1,0 +1,51 @@
+name: 问题反馈 / Bug report
+description: 报告进度读取、窗口显示或安装问题。
+title: '[Bug] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请不要上传完整对话、访问令牌、connection.json 或未脱敏的任务日志。
+        Please remove private task content, credentials and personal paths. Report security issues privately using SECURITY.md.
+  - type: input
+    id: version
+    attributes:
+      label: OnTheWay 版本 / Version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 系统与芯片 / macOS and chip
+      placeholder: macOS 15.7, Apple M3
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: 涉及的 Agent / Affected Agent
+      multiple: true
+      options:
+        - Codex
+        - Claude
+        - DeepSeek Harness
+        - 与 Agent 无关 / Not Agent-specific
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      description: 请说明触发问题的操作，以及 Agent 版本（如相关）。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果与实际结果 / Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 补充信息 / Additional context
+      description: 可提供脱敏截图或最小示例；无需提供真实对话内容。

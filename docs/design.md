@@ -47,7 +47,7 @@ npm run test:macos
 npm run build:macos
 ```
 
-原生测试需要桌面会话。正式应用生成于 `.ontheway/OnTheWay.app`；该开发构建包含本机运行路径。另用 `npm run package:macos` 生成内置运行时的独立测试安装包，路径在运行时解析；见 [distribution.md](distribution.md)。正式发布仍需完成签名、公证和首次安装验收。
+原生测试需要桌面会话。正式应用生成于 `.ontheway/OnTheWay.app`；该开发构建包含本机运行路径。另用 `npm run package:macos` 生成内置运行时的独立安装包，路径在运行时解析；见 [distribution.md](distribution.md)。正式发布仍需完成签名、公证和首次安装验收。
 
 保留的 `CodexAcceptance.swift` 与 `scripts/build-codex-acceptance.mjs` 用于自动化并行回归，测试应用按需生成，不作为产品分发。历史手动验收程序和设计预览已归档。
 
