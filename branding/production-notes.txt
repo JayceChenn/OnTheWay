@@ -1,0 +1,17 @@
+OnTheWay 正式图标
+
+可缩放矢量母版：native/macos/BrandLogo.swift，手工整理定稿轮廓。
+菜单栏：18 点，1x/2x，白色轮廓、透明背景，非模板图像。
+应用：白色圆角底、黑色轮廓，无文字。底板占画布 82%，黑色图形同步缩小，以匹配 Dock 相邻图标的视觉尺寸。
+
+npm run build:macos 自动生成 .ontheway/branding/OnTheWay.iconset，
+并将 OnTheWay.icns 打包到正式应用的 Contents/Resources 中。
+自启动辅助程序同样带有 CFBundleIconFile 和 OnTheWay.icns，供系统登录项等入口显示。
+所有应用自有授权/错误弹窗显式使用 BrandLogo.alert()。
+浮窗标题不显示 Logo、不保留图标占位；菜单栏仍为透明底白线。
+正式应用以 regular 模式运行，在 Dock 显示白底黑线应用图标；点击 Dock 图标打开主页面。
+本地诊断页和 README 使用 web/brand-icon.png；浏览器标签使用 web/favicon.png。
+这两个 PNG 均由同一母版在构建时导出，并随源码保留以支持直接 npm start。
+生成文件可重复构建；不要单独修改生成的 PNG 或 ICNS。
+
+图标是本地静态绘制，无动画计时器、网络请求或模型调用。

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "classic",
+  "name": "经典",
+  "renderer": "classic",
+  "colors": [
+    "#007AFF",
+    "#70CFFF"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "milkfrog",
+  "name": "奶蛙",
+  "renderer": "milkfrog",
+  "colors": ["#F7CF43", "#F3E4BF", "#8DBE6E", "#6D6841"],
+  "trackLight": "#DFE5D6",
+  "trackDark": "#364237",
+  "spacing": 12,
+  "speed": 1
+}

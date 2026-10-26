@@ -1,0 +1,9 @@
+{
+  "name": "ontheway-deepseek",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "index.mjs",
+  "exports": { ".": "./index.mjs", "./cordis.patch.yml": "./cordis.patch.yml" },
+  "license": "Apache-2.0",
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}

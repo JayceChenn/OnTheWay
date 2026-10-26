@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "dna",
+  "name": "螺旋",
+  "renderer": "dna",
+  "colors": [
+    "#2456D8",
+    "#DE770F"
+  ],
+  "trackLight": "#89969D",
+  "trackDark": "#AAB5BC",
+  "speed": 1,
+  "spacing": 8
+}

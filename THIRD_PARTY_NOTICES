@@ -1,0 +1,41 @@
+OnTheWay — license scope and third-party notices
+
+OnTheWay code and project-authored documentation are licensed under Apache-2.0.
+That license does not replace separate licenses on third-party assets.
+
+Naiwa / Milk-frog character assets — NOT Apache-2.0
+-------------------------------------------------
+Original model repository: https://github.com/gyz6666/naiwa-static-model
+Model repository author: gyz6666
+Upstream license revision: ba57643fd21eb52de1d7fc0181717d5c833ad0ed
+Original license URL:
+https://github.com/gyz6666/naiwa-static-model/blob/ba57643fd21eb52de1d7fc0181717d5c833ad0ed/LICENSE.md
+
+Relevant files in this project:
+  skins/source/naiwa-run.blend
+  skins/assets/milkfrog/idle.png
+  skins/assets/milkfrog/run-00.png through run-23.png
+
+OnTheWay adapted the supplied static model with a running rig, animation,
+lighting, and transparent rendered frames. The original model and derived
+character assets retain the upstream non-commercial restrictions. A copy of
+the unmodified upstream terms is included as LICENSE-Naiwa.md alongside the
+model and sprites; application bundles include the sprite license as well.
+Commercial use of these assets requires separate permission. Apache-2.0 on
+OnTheWay code does not grant commercial rights to the model or character.
+The upstream license does not grant character, trademark or other third-party
+rights. The author/name credit above identifies the model repository, not an
+assertion that its author owns all character rights.
+
+Private release preparation
+---------------------------
+This repository currently prepares a free, non-commercial official release.
+Before publishing an app or assets, confirm the scope for redistribution of
+adapted renders and any required character permissions. The upstream terms
+are not an unrestricted open-source asset license. Do not describe the entire
+asset-inclusive distribution as exclusively Apache-2.0 licensed.
+
+No Node.js runtime is bundled in this source repository. When preparing the
+standalone app, include the notices required by the chosen runtime and any
+other redistributed dependencies. No third-party viewer/Three.js code from
+the original model preview is bundled here.

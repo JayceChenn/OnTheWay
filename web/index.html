@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OnTheWay · 任务进度</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><span class="eyebrow">AI 任务伴随面板</span><h1><img src="/brand-icon.png" width="40" height="40" alt="">OnTheWay</h1></div>
+      <p id="connection" role="status">正在连接本地服务…</p>
+    </header>
+    <p class="intro">知道它正在做什么，也知道还有多少无法确定。</p>
+    <nav aria-label="筛选任务">
+      <label>来源 <select id="source"><option value="all">全部平台</option><option value="codex">Codex</option><option value="claude">Claude Code</option><option value="deepseek">DeepSeek Harness</option><option value="demo">演示</option></select></label>
+      <label class="toggle"><input type="checkbox" id="active"> 只看进行中的任务</label>
+    </nav>
+    <p id="count" class="muted"></p>
+    <div id="tasks"></div>
+    <section id="empty" class="empty">
+      <h2>等待第一个任务</h2>
+      <p>接好平台事件后，从下一次提问或工具调用开始显示。</p>
+      <p>先体验效果：在项目终端运行 <code>npm run demo</code>。</p>
+      <details><summary>怎么接入真实任务？</summary><p>按项目 README 配置 Codex / Claude Code Hooks，或安装生成的 DeepSeek 插件。安装前的事件无法补回；已经运行中的任务会从下一个事件接入。</p></details>
+    </section>
+    <footer>本机运行 · 进度为估算 · 回合结束不等于目标已验收</footer>
+  </main>
+</body>
+</html>

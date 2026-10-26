@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "flow",
+  "name": "流光",
+  "renderer": "flow",
+  "colors": [
+    "#285CDB",
+    "#10C9DC",
+    "#7653F0",
+    "#BE5BED",
+    "#FA82BB",
+    "#FFF1B8"
+  ],
+  "trackLight": "#DFDDED",
+  "trackDark": "#343145",
+  "speed": 1
+}

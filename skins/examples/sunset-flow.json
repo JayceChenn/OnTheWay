@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "sunset-flow",
+  "name": "日落流光",
+  "renderer": "flow",
+  "colors": [
+    "#E46A63",
+    "#EB8A66",
+    "#EDB47E",
+    "#F5DDAD"
+  ],
+  "trackLight": "#E9DEDA",
+  "trackDark": "#443533",
+  "speed": 0.65
+}

@@ -1,0 +1,19 @@
+.ontheway/
+node_modules/
+.DS_Store
+coverage/
+
+# Local credentials and machine-specific settings
+.env
+.env.*
+!.env.example
+
+# Generated builds and Python caches
+build/
+dist/
+__pycache__/
+*.py[cod]
+*.log
+
+# Blender working backups
+*.blend[0-9]*

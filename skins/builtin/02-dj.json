@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "dj",
+  "name": "律动",
+  "renderer": "dj",
+  "colors": [
+    "#53DBAA",
+    "#42CFE2",
+    "#7D83FF",
+    "#D47BEF"
+  ],
+  "trackLight": "#FFFFFF",
+  "trackDark": "#FFFFFF",
+  "spacing": 4,
+  "speed": 0.8
+}

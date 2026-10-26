@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "ecg",
+  "name": "心电",
+  "renderer": "ecg",
+  "colors": [
+    "#15945B",
+    "#18A765"
+  ],
+  "trackLight": "#202629",
+  "trackDark": "#D3DADC",
+  "speed": 1,
+  "spacing": 8
+}

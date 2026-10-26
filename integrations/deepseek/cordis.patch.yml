@@ -1,0 +1,6 @@
+# Generate a local installable copy with: npm run prepare:deepseek
+- insert:
+    - id: ontheway
+      name: ontheway-deepseek
+      config:
+        connectionFile: ""

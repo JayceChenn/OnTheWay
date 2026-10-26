@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "pacman",
+  "name": "吃豆",
+  "renderer": "pacman",
+  "colors": [
+    "#F45B35",
+    "#FFD34E",
+    "#B86A67"
+  ],
+  "trackLight": "#D8D2C2",
+  "trackDark": "#403B2D",
+  "spacing": 6,
+  "speed": 1
+}
