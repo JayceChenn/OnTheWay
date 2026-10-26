@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">OnTheWay</title>
+  <!-- Logo outline matches native/macos/BrandLogo.swift. README-only presentation. -->
+  <defs>
+    <filter id="shadow" x="-25%" y="-25%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="4" dy="6" stdDeviation="5" flood-color="#17202b" flood-opacity="0.20"/>
+    </filter>
+  </defs>
+  <rect x="23" y="23" width="210" height="210" rx="47" fill="#fff" stroke="#d0d4da" stroke-width="1.5" filter="url(#shadow)"/>
+  <path fill="#000" transform="translate(-56.53 -11.2) scale(0.29454)" d="M750 421 L820 421 C865 421 883 451 883 487 C883 582 824 666 743 704 C721 717 703 708 690 686 L649 618 C637 596 618 599 606 620 L572 686 C558 713 544 716 524 705 C431 661 370 579 370 480 C370 342 484 231 626 231 C695 231 756 258 801 301 C817 316 818 339 802 356 C788 372 767 371 752 356 C717 325 674 307 626 307 C526 307 447 387 447 480 C447 522 466 566 493 597 C504 610 522 611 534 594 L593 520 C610 499 637 499 654 521 L714 594 C727 612 744 613 757 594 C788 557 805 525 805 489 C805 480 803 480 795 480 L750 480 C709 480 709 421 750 421 Z"/>
+</svg>
