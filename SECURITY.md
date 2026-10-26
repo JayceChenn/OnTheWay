@@ -1,3 +1,9 @@
+<div align="center">
+
+**简体中文** · [English](SECURITY.en.md)
+
+</div>
+
 # 安全与隐私反馈
 
 如果发现未经授权读取任务、凭据泄露、本地接口访问控制或恶意 Mode 文件等安全问题，请发送邮件至 **0xjaycechen@gmail.com**。

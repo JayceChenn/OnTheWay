@@ -184,11 +184,11 @@ OnTheWay currently targets macOS desktop apps: Codex, Code tasks in the Claude d
 
 ## Documentation and contributions
 
-**[Features and architecture](docs/design.md) · [Custom Modes](skins/README.md) · [Building and distribution](docs/distribution.md) · [Contributing](CONTRIBUTING.md)**
+**[Features and architecture](docs/design.md) · [Custom Modes](skins/README.md) · [Building and distribution](docs/distribution.md) · [Contributing](CONTRIBUTING.en.md)**
 
 The linked detailed guides are currently in Chinese.
 
-[Report a problem or suggest a feature](https://github.com/JayceChenn/OnTheWay/issues), or contribute a new Mode. Please do not include access tokens, full conversations, or unredacted logs. Report security concerns privately through the [security contact](SECURITY.md).
+[Report a problem or suggest a feature](https://github.com/JayceChenn/OnTheWay/issues), or contribute a new Mode. Please do not include access tokens, full conversations, or unredacted logs. Report security concerns privately through the [security contact](SECURITY.en.md).
 
 ## License
 

@@ -1,3 +1,9 @@
+<div align="center">
+
+**简体中文** · [English](CONTRIBUTING.en.md)
+
+</div>
+
 # 参与 OnTheWay
 
 欢迎通过 Issue 提交问题和建议，或通过 Pull Request 提交改进。请保持改动范围清晰，说明解决的问题、用户可见效果和验证方式。
