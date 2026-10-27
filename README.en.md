@@ -101,6 +101,8 @@ Copy this command into Terminal to download the latest published release, verify
 
 The installer preserves macOS security checks and does not change task-sharing permissions. Choose which Agents to authorize when the app first opens. See the [installer source](scripts/install-macos.sh).
 
+[Full installation, permissions, upgrade and uninstall guide](docs/guide.en.md)
+
 <a id="how-it-works"></a>
 
 ## How OnTheWay works
@@ -163,13 +165,13 @@ Start with an existing style and adjust its colors, animation speed, and support
 
 Customizing an existing renderer requires no recompilation. Developers can also create new shapes and animations through the Swift rendering interface.
 
-**[Customization guide](skins/README.md) · [Example configuration](skins/examples/sunset-flow.json) · [Rendering interface](skins/native/ProgressSkin.swift)**
+**[Customization guide](skins/README.en.md) · [Example configuration](skins/examples/sunset-flow.json) · [Rendering interface](skins/native/ProgressSkin.swift)**
 
 <a id="performance"></a>
 
 ## Lightweight operation
 
-While keeping progress updates timely and estimates grounded in evidence, OnTheWay uses incremental reading, on-demand updates, shared task state, bounded caches, and lightweight native animations to reduce CPU and memory overhead and keep resource usage very low. Actual usage will still vary slightly with your device, task count, and selected Mode. See [Performance notes](https://github.com/JayceChenn/OnTheWay/blob/main/docs/performance.md) for measurement methods.
+While keeping progress updates timely and estimates grounded in evidence, OnTheWay uses incremental reading, on-demand updates, shared task state, bounded caches, and lightweight native animations to reduce CPU and memory overhead and keep resource usage very low. Actual usage will still vary slightly with your device, task count, and selected Mode. See [Performance notes](https://github.com/JayceChenn/OnTheWay/blob/main/docs/performance.en.md) for measurement methods.
 
 ## Privacy and permission
 
@@ -206,7 +208,7 @@ OnTheWay currently targets macOS desktop apps: Codex, Code tasks in the Claude d
 
 ## Documentation and contributions
 
-**[Features and architecture](docs/design.md) · [Custom Modes](skins/README.md) · [Building and distribution](docs/distribution.md) · [Contributing](CONTRIBUTING.en.md)**
+**[Features and architecture](docs/design.en.md) · [Custom Modes](skins/README.en.md) · [Building and distribution](docs/distribution.en.md) · [Contributing](CONTRIBUTING.en.md)**
 
 The linked detailed guides are currently in Chinese.
 

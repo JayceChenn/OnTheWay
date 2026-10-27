@@ -19,6 +19,16 @@ export async function verifyStandalone(source = resolve('dist/standalone/OnTheWa
     await mkdir(home, { recursive: true });
     const config = JSON.parse(await readFile(join(resources, 'Configuration.json'), 'utf8'));
     assert.deepEqual(config, { deployment: 'bundled', schemaVersion: 1 });
+    const info = JSON.parse(await readFile(join(resources, 'BuildInfo.json'), 'utf8'));
+    const helper = join(app, 'Contents/Library/LoginItems/OnTheWayLauncher.app');
+    assert.deepEqual(JSON.parse(await readFile(join(helper, 'Contents/Resources/BuildInfo.json'), 'utf8')), info);
+    for (const bundle of [app, helper]) {
+      for (const [key, expected] of [['CFBundleShortVersionString', info.version], ['CFBundleVersion', info.buildNumber]]) {
+        const value = spawnSync('/usr/libexec/PlistBuddy', ['-c', `Print :${key}`, join(bundle, 'Contents/Info.plist')], { encoding: 'utf8' });
+        assert.equal(value.status, 0, value.stderr);
+        assert.equal(value.stdout.trim(), expected);
+      }
+    }
     for (const name of ['LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES', 'runtime/LICENSE-Node.txt', 'SkinAssets/milkfrog/LICENSE-Naiwa.md']) {
       assert.ok((await stat(join(resources, name))).size > 0);
     }
@@ -38,20 +48,20 @@ export async function verifyStandalone(source = resolve('dist/standalone/OnTheWa
     child = spawn(node, [join(resources, 'service/src/server.mjs'), '--codex-root', join(home, '.codex/sessions')], { env, cwd: '/', stdio: ['ignore', 'ignore', 'pipe'] });
     let errorOutput = ''; child.stderr.on('data', data => { errorOutput = (errorOutput + data).slice(-1000); });
     exited = once(child, 'exit');
-    let info;
+    let connectionInfo;
     for (let i = 0; i < 100; i++) {
       if (child.exitCode !== null) throw new Error(`Bundled service exited: ${errorOutput}`);
-      try { info = JSON.parse(await readFile(connection, 'utf8')); break; } catch { await new Promise(resolve => setTimeout(resolve, 50)); }
+      try { connectionInfo = JSON.parse(await readFile(connection, 'utf8')); break; } catch { await new Promise(resolve => setTimeout(resolve, 50)); }
     }
-    assert.ok(info, 'Fresh-user service must start using bundled Node');
-    assert.equal(new URL(info.url).hostname, '127.0.0.1');
+    assert.ok(connectionInfo, 'Fresh-user service must start using bundled Node');
+    assert.equal(new URL(connectionInfo.url).hostname, '127.0.0.1');
     assert.equal((await stat(connection)).mode & 0o777, 0o600);
-    const getTasks = () => fetch(`${info.url}/api/tasks`, { signal: AbortSignal.timeout(2000) }).then(r => r.json());
+    const getTasks = () => fetch(`${connectionInfo.url}/api/tasks`, { signal: AbortSignal.timeout(2000) }).then(r => r.json());
     const first = await getTasks();
     assert.deepEqual(first.tasks, []);
     assert.ok(Object.values(first.sources).every(source => source.status === 'disabled'));
-    const post = type => fetch(`${info.url}/api/events`, { method: 'POST', signal: AbortSignal.timeout(2000),
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${info.token}` },
+    const post = type => fetch(`${connectionInfo.url}/api/events`, { method: 'POST', signal: AbortSignal.timeout(2000),
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${connectionInfo.token}` },
       body: JSON.stringify({ id: crypto.randomUUID(), source: 'codex', sessionId: 'portable-test', type, at: Date.now(), title: 'Installation check' }) });
     assert.equal((await post('start')).status, 403);
     const sharing = join(home, 'Library/Application Support/OnTheWay/runtime/sharing.json');

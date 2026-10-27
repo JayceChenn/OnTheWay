@@ -1,3 +1,9 @@
+<div align="center">
+
+**简体中文** · [English](README.en.md)
+
+</div>
+
 # OnTheWay 进度条皮肤 · v1
 
 此目录包含原生进度条的皮肤配置、绘制接口、示例及测试。正式皮肤不加载网页、远程资源、模型或第三方依赖。皮肤只影响显示，不计算或修改任务进度。
@@ -73,7 +79,7 @@ protocol ProgressSkinRendering: AnyObject {
 1. 在 `skins/native/` 新增 `.swift` 文件，实现协议，或参考/继承 `LayerProgressSkin`。构建脚本自动收集该目录的 Swift 文件。
 2. 在 `ProgressSkinRenderers.factories` 注册唯一键，例如 `"my-renderer": { MyRenderer($0) }`。
 3. 将键加入 `schema.json` 的 renderer 列表，并编写使用该键的 JSON。可以放入 `builtin/`，或在构建完成后放入用户皮肤目录。
-4. 在项目根目录运行 `npm run test:macos` 和 `npm run build:macos`（实际 Codex 观测参数见主 README）。
+4. 在项目根目录运行 `npm run test:macos` 和 `npm run build:macos`（开发入口见 [架构说明](../docs/design.md)）。
 
 `state` 只包含 `fraction`（0–1）、`active`、`indeterminate`、`reducedMotion`、`dark`，以及带默认值的 `advancing`（近期进度是否变化），不包含标题、对话、路径或工具参数。`bounds` 是动态宽度的绘制区域，默认 14 点高，吃豆、螺旋与心电为 24 点高（含完成光晕留白），奶蛙为 30 点高；`ProgressSkinDefinition.laneHeight` 为角色分配高度，紧凑任务行和窗口最小高度同步调整。轨道必须随宽度变化，填充终点必须等于 `track.minX + track.width * fraction`，不要伪造任务进度。角色皮肤在绘制区域两端预留半个角色宽度，角色中心始终跟随该终点，包括 0% 和 100%；不能单独推移角色或越出区域覆盖文字。
 

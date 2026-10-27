@@ -1,3 +1,9 @@
+<div align="center">
+
+**简体中文** · [English](design.en.md)
+
+</div>
+
 # 架构与开发入口
 
 OnTheWay 是 macOS 本机任务进度工具。观测单位是对话的当前轮次；百分比来自可读取的计划、状态和工具活动，是估算，不代表成果已通过独立验收。工具不额外调用模型。
@@ -26,7 +32,7 @@ OnTheWay 是 macOS 本机任务进度工具。观测单位是对话的当前轮�
 
 首次启动显示授权弹窗，预选项本身不授权读取。点击“不授权”保存拒绝决定并关闭伴随启动；之后手动打开不会反复请求。若旧版本的伴随启动仍打开了未授权主程序，新版会关闭该设置并重新请求授权。辅助程序每次处理 Agent 启动事件时也会核对已确认的共享授权；缺失、损坏或未确认的授权均不能触发启动。
 
-`.ontheway/` 保存本机连接信息、共享配置、构建产物和测试报告，整体排除在版本控制之外。不要分发其中的连接令牌或个人配置。原生偏好与伴随启动设置也属于本机状态。
+开发版的 `.ontheway/` 保存本机连接信息、共享配置、构建产物和测试报告，整体排除在版本控制之外。独立版将连接与共享授权保存在 `~/Library/Application Support/OnTheWay/runtime/`。不要分发连接令牌或个人配置。原生偏好与伴随启动设置也属于本机状态。
 
 ## 显示与生命周期
 
@@ -47,7 +53,7 @@ npm run test:macos
 npm run build:macos
 ```
 
-原生测试需要桌面会话。正式应用生成于 `.ontheway/OnTheWay.app`；该开发构建包含本机运行路径。另用 `npm run package:macos` 生成内置运行时的独立安装包，路径在运行时解析；构建和发行流程见 [distribution.md](distribution.md)。
+原生测试需要桌面会话。开发应用生成于 `.ontheway/OnTheWay.app`；该开发构建包含本机运行路径。另用 `npm run package:macos` 生成内置运行时的独立安装包，路径在运行时解析；构建和发行流程见 [distribution.md](distribution.md)。
 
 保留的 `CodexAcceptance.swift` 与 `scripts/build-codex-acceptance.mjs` 用于自动化并行回归，测试应用按需生成，不作为产品分发。历史手动验收程序和设计预览已归档。
 

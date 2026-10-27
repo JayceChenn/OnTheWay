@@ -12,4 +12,4 @@ Include the affected version, system environment, reproduction steps, and a desc
 
 Reports will be assessed and fixes arranged as appropriate. This project is maintained by an independent developer, so there is currently no guaranteed response time. Until a fix is released, please avoid publicly disclosing data or exploit details that could directly put users at risk.
 
-See the [architecture guide](docs/design.md) for task data handling principles and authorization behavior.
+See the [architecture guide](docs/design.en.md) for task data handling principles and authorization behavior.

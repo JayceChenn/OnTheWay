@@ -1,3 +1,9 @@
+<div align="center">
+
+**简体中文** · [English](distribution.en.md)
+
+</div>
+
 # 独立 macOS 安装包
 
 ## 当前范围
@@ -16,6 +22,7 @@
 npm run check
 npm test
 npm run test:macos
+# 发行打包前先提交源码改动。
 npm run package:macos
 ```
 
@@ -30,6 +37,14 @@ npm run package:macos
 
 `npm run build:macos` 仍生成原来的开发版 `.ontheway/OnTheWay.app`，不会被独立打包命令覆盖。没有新增资源皮肤包接口。
 
+## 版本与源码身份
+
+`package.json` 是 `version`（数字形式的 `major.minor.patch`）及 `buildNumber`（1–9999 的整数）的唯一来源。每次分发新构建时增加构建号。主 App 和伴随启动辅助程序的 `Info.plist` 与 `Contents/Resources/BuildInfo.json` 均使用相同值。
+
+`BuildInfo.json` 和 `release-manifest.json` 同时记录源码提交及工作区是否有改动。发行打包拒绝尚未提交或未跟踪的源码变更，并检查验证阶段源码是否变化；忽略的本机产物不计入。无 Git 的源码归档将 `sourceCommit` 和 `sourceDirty` 记为 `null`；官方草稿和发行包应从干净的 Git 提交构建。开发构建允许有未提交改动，但会如实标记。
+
+构建号、源码身份与签名/公证状态是不同信息。签名或装订票据会改变文件内容，之后必须重新归档和计算校验值。当前打包脚本将 `notarized` 记为 `false`，不上传 Apple，也不声称已完成公证。
+
 ## 路径与首次使用
 
 独立版的 `Configuration.json` 只有部署类型和格式版本，不包含开发者绝对路径。原生主程序和伴随启动辅助程序都根据实际 App 位置查找资源。
@@ -37,6 +52,8 @@ npm run package:macos
 连接文件与共享授权在当前用户的 `~/Library/Application Support/OnTheWay/runtime/` 下生成；偏好和自定义 Mode 仍使用现有本机存储位置。Codex、Claude 和 DeepSeek 的记录位置根据运行用户解析，不复制开发者的任务、令牌或授权。
 
 内置服务只绑定 `127.0.0.1`，由系统分配空闲端口，再通过当前用户的连接文件交给主程序。未授权默认不读取任何 Agent，不开启 Agent 浮窗与伴随启动；确认授权后才初始化相应开关。
+
+用户操作见 [安装与使用](guide.md)。
 
 ## 搬移验证
 
@@ -47,6 +64,7 @@ npm run test:standalone
 验证脚本把 App 复制到带空格的新路径，在新的 HOME、空白授权和仅含系统工具的 PATH 中启动内置 Node 服务，检查：
 
 - 运行时不链接 Homebrew 等非系统动态库；搬移后签名完整。
+- 主 App 与辅助程序的版本和构建信息一致。
 - 全部奶蛙图片及许可证存在。
 - 首次启动生成权限为 0600 的连接文件；不在 App 内写入用户状态。
 - 未授权拒绝任务事件；授权后可进入运行和等待状态；撤回后停止并清空。

@@ -19,7 +19,7 @@ npm run test:macos
 npm run build:macos
 ```
 
-`test:macos` requires an interactive macOS desktop session. GitHub Actions checks service logic, standalone builds, and running the app after relocation. These checks do not replace testing against real Agent interfaces. See the [distribution guide](docs/distribution.md) for packaging instructions.
+`test:macos` requires an interactive macOS desktop session. GitHub Actions checks service logic, standalone builds, and running the app after relocation. These checks do not replace testing against real Agent interfaces. See the [distribution guide](docs/distribution.en.md) for packaging instructions.
 
 ## Progress, permissions, and resource usage
 
@@ -31,7 +31,7 @@ npm run build:macos
 
 ## Custom Modes
 
-The existing JSON configuration supports changing colors, speed, and spacing for supported renderers without recompiling the app. Adding a renderer requires source changes and a rebuild; the project currently has no asset-based skin pack interface. See [skins/README.md](skins/README.md) for the format and examples.
+The existing JSON configuration supports changing colors, speed, and spacing for supported renderers without recompiling the app. Adding a renderer requires source changes and a rebuild; the project currently has no asset-based skin pack interface. See [skins/README.en.md](skins/README.en.md) for the format and examples.
 
 ## Licensing
 

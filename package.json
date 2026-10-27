@@ -1,6 +1,7 @@
 {
   "name": "ontheway",
   "version": "0.1.0",
+  "buildNumber": 2,
   "private": true,
   "description": "Local, evidence-aware progress companion for AI coding agents",
   "type": "module",

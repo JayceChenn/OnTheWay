@@ -8,12 +8,14 @@ import { resolve, join } from 'node:path';
 import { homedir } from 'node:os';
 import { codexBuildPaths } from './build-configuration.mjs';
 import { connectionPath } from '../src/connection.mjs';
+import { readBuildInfo } from './build-info.mjs';
 
 if (process.platform !== 'darwin') throw new Error('Native floating panel currently supports macOS only');
 const sessionIndex = process.argv.indexOf('--session');
 const requestedSession = sessionIndex >= 0 ? resolve(process.argv[sessionIndex + 1] || '') : null;
 const option = name => { const i = process.argv.indexOf(name); if (i < 0) return null; if (!process.argv[i + 1]) throw new Error(`Missing ${name}`); return resolve(process.argv[i + 1]); };
 const root = fileURLToPath(new URL('../', import.meta.url));
+const buildInfo = await readBuildInfo(root);
 const standalone = process.argv.includes('--standalone');
 const bundle = standalone ? `${root}dist/standalone/OnTheWay.app` : `${root}.ontheway/OnTheWay.app`;
 if (standalone) {
@@ -43,8 +45,8 @@ await writeFile(`${bundle}/Contents/Info.plist`, `<?xml version="1.0" encoding="
 <key>CFBundleExecutable</key><string>OnTheWay</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleIconFile</key><string>OnTheWay</string>
-<key>CFBundleVersion</key><string>1</string>
-<key>CFBundleShortVersionString</key><string>0.1.0</string>
+<key>CFBundleVersion</key><string>${buildInfo.buildNumber}</string>
+<key>CFBundleShortVersionString</key><string>${buildInfo.version}</string>
 ${standalone ? `<key>LSMinimumSystemVersion</key><string>${runtime.minimumMacOS}</string>` : ''}
 <key>LSUIElement</key><false/>
 <key>NSHighResolutionCapable</key><true/>
@@ -59,6 +61,7 @@ if (standalone) {
 }
 await bundleSkins(bundle);
 await bundleBrand(bundle);
+await writeFile(`${bundle}/Contents/Resources/BuildInfo.json`, JSON.stringify(buildInfo, null, 2) + '\n');
 const helper = `${bundle}/Contents/Library/LoginItems/OnTheWayLauncher.app`;
 await mkdir(`${helper}/Contents/MacOS`, { recursive: true });
 const helperBuild = spawnSync('/usr/bin/xcrun', ['swiftc', ...releaseFlags, '-module-cache-path', `${root}.ontheway/swift-cache`, '-framework', 'AppKit', ...brandSources, `${root}native/macos/AgentLifecycle.swift`, `${root}native/macos/AgentLauncherMain.swift`, '-o', `${helper}/Contents/MacOS/OnTheWayLauncher`], { stdio: 'inherit' });
@@ -71,10 +74,12 @@ await writeFile(`${helper}/Contents/Info.plist`, `<?xml version="1.0" encoding="
 <key>CFBundleIconFile</key><string>OnTheWay</string>
 <key>CFBundleExecutable</key><string>OnTheWayLauncher</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleVersion</key><string>${buildInfo.buildNumber}</string>
+<key>CFBundleShortVersionString</key><string>${buildInfo.version}</string>
 <key>LSBackgroundOnly</key><true/>
 </dict></plist>`);
 await mkdir(`${helper}/Contents/Resources`, { recursive: true });
+await copyFile(`${bundle}/Contents/Resources/BuildInfo.json`, `${helper}/Contents/Resources/BuildInfo.json`);
 await copyFile(`${bundle}/Contents/Resources/OnTheWay.icns`, `${helper}/Contents/Resources/OnTheWay.icns`);
 for (const name of ['LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES']) {
   await copyFile(`${root}${name}`, `${helper}/Contents/Resources/${name}`);

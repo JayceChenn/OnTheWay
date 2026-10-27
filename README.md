@@ -101,6 +101,8 @@ OnTheWay 将分散在不同 Agent 中的任务汇总到一个页面，也可以�
 
 安装脚本会保留 macOS 安全检查，不修改任务共享授权。首次打开后，由你选择允许读取哪些 Agent。脚本源码见 [install-macos.sh](scripts/install-macos.sh)。
 
+[安装、授权、升级与卸载完整指南](docs/guide.md)
+
 <a id="how-it-works"></a>
 
 ## OnTheWay 如何工作
