@@ -44,6 +44,9 @@ struct Configuration: Decodable {
         let data = try Data(contentsOf: resources.appendingPathComponent("Configuration.json"))
         struct Manifest: Decodable { let deployment: String? }
         let manifest = try JSONDecoder().decode(Manifest.self, from: data)
+        #if APPSTORE
+        if manifest.deployment == "appstore" { return AppStoreSandbox.configuration(resources: resources) }
+        #endif
         if manifest.deployment == "bundled" {
             let codexHome: URL
             if let custom = environment["CODEX_HOME"], custom.hasPrefix("/") { codexHome = URL(fileURLWithPath: custom) }
@@ -71,11 +74,19 @@ struct AgentLaunchPolicy {
 }
 
 enum AgentAutoLaunch {
+    #if APPSTORE
+    static let helperID = AppIdentity.launcher
+    #else
     static let helperID = "dev.ontheway.launcher"
+    #endif
     struct Settings: Codable { let sources: [String] }
     static var settingsURL: URL {
-        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+        #if APPSTORE
+        return AppStoreSandbox.supportDirectory.appendingPathComponent("agent-launch.json")
+        #else
+        return FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("OnTheWay/agent-launch.json")
+        #endif
     }
     static func readSources(at url: URL, legacyEnabled: Bool = false) -> Set<String> {
         guard FileManager.default.fileExists(atPath: url.path) else {
@@ -163,8 +174,13 @@ final class AgentLaunchObserver {
         for app in NSWorkspace.shared.runningApplications { launched(app) }
     }
     private func launched(_ app: NSRunningApplication) {
+        #if APPSTORE
+        let running = NSRunningApplication.runningApplications(withBundleIdentifier: AppIdentity.main)
+            .contains { $0.processIdentifier != getpid() }
+        #else
         let running = NSRunningApplication.runningApplications(withBundleIdentifier: "dev.ontheway.local")
             .contains { $0.processIdentifier != getpid() }
+        #endif
         guard policy.shouldLaunch(bundleID: app.bundleIdentifier, pid: app.processIdentifier,
                                   companionRunning: running || opening, enabledSources: AgentAutoLaunch.launchSources(applicationURL: applicationURL)) else { return }
         opening = true

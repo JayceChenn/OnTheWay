@@ -1915,6 +1915,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if let file = config.sessionFile { arguments += ["--codex-session", file] }
         if let root = config.codexRoot { arguments += ["--codex-root", root] }
         if let index = config.codexIndex { arguments += ["--codex-index", index] }
+        #if APPSTORE
+        AppStoreSandbox.restoreAccess()
+        arguments += AppStoreSandbox.serviceArguments
+        #endif
         process.arguments = arguments
         var environment = ProcessInfo.processInfo.environment
         environment["ONTHEWAY_PORT"] = config.deployment == "bundled" ? "0" : "4318"
@@ -1981,6 +1985,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @discardableResult func saveSharingSources(_ sources: [String]) -> Bool {
         guard let url = sharingURL() else { return false }
+        #if APPSTORE
+        let sources = AppStoreSandbox.grantAccess(for: sources)
+        #endif
         let previous = authorizedSources
         let allowed = Array(Set(sources).intersection(DesktopAgent.sources)).sorted()
         do {
