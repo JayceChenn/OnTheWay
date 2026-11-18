@@ -163,6 +163,25 @@ final class DashboardTaskCell: NSTableCellView {
     func suspend() { bar.suspendAnimation() }
 }
 
+private final class DashboardSidebar: NSView {
+    override func draw(_ dirtyRect: NSRect) {
+        let dark = effectiveAppearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
+        NSColor(white: dark ? 0.15 : 0.96, alpha: 1).setFill()
+        dirtyRect.fill()
+    }
+
+    override func viewDidChangeEffectiveAppearance() {
+        super.viewDidChangeEffectiveAppearance()
+        needsDisplay = true
+    }
+}
+
+private final class SidebarButtonCell: NSButtonCell {
+    override func drawInterior(withFrame cellFrame: NSRect, in controlView: NSView) {
+        super.drawInterior(withFrame: cellFrame.insetBy(dx: 12, dy: 0), in: controlView)
+    }
+}
+
 final class DashboardNavigationButton: NSButton {
     var restingOpacity: CGFloat = 0 { didSet { updateBackground() } }
     var selected = false { didSet { updateBackground() } }
@@ -249,7 +268,7 @@ final class DashboardWindowController: NSWindowController, NSWindowDelegate, NST
     deinit { completionTimer?.invalidate(); for observer in observers { NotificationCenter.default.removeObserver(observer) } }
     private func build() {
         guard let content = window?.contentView else { return }
-        let sidebar = NSVisualEffectView(); sidebar.material = .sidebar; sidebar.blendingMode = .behindWindow
+        let sidebar = DashboardSidebar()
         for view in [sidebar, main] { view.translatesAutoresizingMaskIntoConstraints = false; content.addSubview(view) }
         NSLayoutConstraint.activate([
             sidebar.leadingAnchor.constraint(equalTo: content.leadingAnchor), sidebar.topAnchor.constraint(equalTo: content.topAnchor), sidebar.bottomAnchor.constraint(equalTo: content.bottomAnchor), sidebar.widthAnchor.constraint(equalToConstant: 238),
@@ -259,7 +278,10 @@ final class DashboardWindowController: NSWindowController, NSWindowDelegate, NST
         let brandRow = NSStackView(views: [icon, brand]); brandRow.spacing = 8
         let nav = NSStackView(); nav.orientation = .vertical; nav.alignment = .leading; nav.spacing = 7
         for page in DashboardPage.allCases {
-            let button = DashboardNavigationButton(title: page.title, target: self, action: #selector(navigate(_:)))
+            let button = DashboardNavigationButton(frame: .zero)
+            button.cell = SidebarButtonCell(textCell: page.title)
+            button.setButtonType(.momentaryPushIn)
+            button.target = self; button.action = #selector(navigate(_:))
             button.tag = page.rawValue; button.isBordered = false; button.alignment = .left; button.font = .systemFont(ofSize: 12)
             button.image = NSImage(systemSymbolName: page.symbol, accessibilityDescription: nil); button.imagePosition = .imageLeading; button.imageScaling = .scaleProportionallyDown
             button.heightAnchor.constraint(equalToConstant: 36).isActive = true; button.widthAnchor.constraint(equalToConstant: 210).isActive = true
