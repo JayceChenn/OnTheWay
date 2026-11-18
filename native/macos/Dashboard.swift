@@ -166,8 +166,8 @@ final class DashboardTaskCell: NSTableCellView {
 private final class DashboardSidebar: NSView {
     override func draw(_ dirtyRect: NSRect) {
         let dark = effectiveAppearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
-        NSColor(white: dark ? 0.15 : 0.96, alpha: 1).setFill()
-        dirtyRect.fill()
+        NSColor(white: dark ? 0.15 : 0.925, alpha: 1).setFill()
+        bounds.intersection(dirtyRect).fill()
     }
 
     override func viewDidChangeEffectiveAppearance() {
@@ -254,6 +254,7 @@ final class DashboardWindowController: NSWindowController, NSWindowDelegate, NST
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1040, height: 700), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
         super.init(window: window)
         window.title = "OnTheWay"; window.titleVisibility = .hidden; window.titlebarAppearsTransparent = true
+        window.backgroundColor = .textBackgroundColor
         window.minSize = NSSize(width: 800, height: 480); window.isReleasedWhenClosed = false; window.delegate = self
         window.setFrameAutosaveName("OnTheWay.dashboard"); window.center()
         build()
@@ -273,6 +274,23 @@ final class DashboardWindowController: NSWindowController, NSWindowDelegate, NST
         NSLayoutConstraint.activate([
             sidebar.leadingAnchor.constraint(equalTo: content.leadingAnchor), sidebar.topAnchor.constraint(equalTo: content.topAnchor), sidebar.bottomAnchor.constraint(equalTo: content.bottomAnchor), sidebar.widthAnchor.constraint(equalToConstant: 238),
             main.leadingAnchor.constraint(equalTo: sidebar.trailingAnchor), main.trailingAnchor.constraint(equalTo: content.trailingAnchor), main.topAnchor.constraint(equalTo: content.topAnchor), main.bottomAnchor.constraint(equalTo: content.bottomAnchor)])
+        let titleDivider = NSBox()
+        let sidebarDivider = NSBox()
+        for divider in [titleDivider, sidebarDivider] {
+            divider.boxType = .separator
+            divider.translatesAutoresizingMaskIntoConstraints = false
+            content.addSubview(divider)
+        }
+        NSLayoutConstraint.activate([
+            titleDivider.topAnchor.constraint(equalTo: content.topAnchor),
+            titleDivider.leadingAnchor.constraint(equalTo: content.leadingAnchor),
+            titleDivider.trailingAnchor.constraint(equalTo: content.trailingAnchor),
+            titleDivider.heightAnchor.constraint(equalToConstant: 1),
+            sidebarDivider.topAnchor.constraint(equalTo: titleDivider.bottomAnchor),
+            sidebarDivider.bottomAnchor.constraint(equalTo: content.bottomAnchor),
+            sidebarDivider.trailingAnchor.constraint(equalTo: sidebar.trailingAnchor),
+            sidebarDivider.widthAnchor.constraint(equalToConstant: 1)
+        ])
         let brand = NSTextField(labelWithString: "OnTheWay"); brand.font = .systemFont(ofSize: 18, weight: .semibold)
         let icon = NSImageView(); icon.image = BrandLogo.sidebarImage(); icon.widthAnchor.constraint(equalToConstant: 28).isActive = true; icon.heightAnchor.constraint(equalToConstant: 28).isActive = true
         let brandRow = NSStackView(views: [icon, brand]); brandRow.spacing = 8
