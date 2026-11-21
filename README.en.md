@@ -25,6 +25,8 @@ Your Agent is working. You can focus on something else.
 
 OnTheWay brings tasks from different Agents into one dashboard, with compact companion windows that follow each Agent's window. See task progress and conversations awaiting confirmation or input, so you can organize concurrent work efficiently without repeatedly checking Agent conversations.
 
+<br>
+
 <a id="demo"></a>
 
 ## Product demo
@@ -35,23 +37,33 @@ These four GIFs show the app in use with demo tasks and accelerated progress. Ea
 
 ![Parallel Agent tasks and the current conversation](docs/assets/showcase/demo-01-parallel.gif)
 
+<br>
+
 **02 · Follows your work window**
 
 ![Resize the Agent window, then drag its companion window along the edge to the right side](docs/assets/showcase/demo-02-follow.gif)
+
+<br>
 
 **03 · Reorder tasks, spot input requests**
 
 ![Drag tasks to reorder them and see the waiting-for-input indicator](docs/assets/showcase/demo-03-organize.gif)
 
+<br>
+
 **04 · One progress, many expressions**
 
 ![Continuous progress across Classic, Pac-Man, Milk Frog, Rhythm, and Flow Modes](docs/assets/showcase/demo-04-modes.gif)
+
+<br>
 
 <a id="quick-start"></a>
 
 ## Quick start
 
 **Apple Silicon Mac with macOS 13.5 or later.**
+
+<br>
 
 ### Ask your Agent to install it
 
@@ -63,6 +75,8 @@ After installation, open OnTheWay and guide me through choosing which Agents to 
 I will confirm task-sharing permissions myself in the app. Do not authorize task sharing on my behalf or edit the permission files.
 ```
 
+<br>
+
 ### Install manually
 
 1. Download OnTheWay from [Releases](https://github.com/JayceChenn/OnTheWay/releases) and drag it into Applications.
@@ -72,6 +86,8 @@ I will confirm task-sharing permissions myself in the app. Do not authorize task
 The runtime and built-in Modes are included. No Node.js installation, MCP configuration, or API key is required.
 
 Click the Dock icon to open the dashboard. Use the menu bar to select Agents, switch Modes, and show or hide companion windows.
+
+<br>
 
 ### Install from Terminal
 
@@ -93,6 +109,8 @@ The installer preserves macOS security checks and does not change task-sharing p
 
 [Full installation, permissions, upgrade and uninstall guide](docs/guide.en.md)
 
+<br>
+
 <a id="how-it-works"></a>
 
 ## How OnTheWay works
@@ -102,6 +120,8 @@ The installer preserves macOS security checks and does not change task-sharing p
 With your permission, OnTheWay reads an Agent's existing local records and estimates progress from plans, status changes, and tool activity. It displays tasks that are running, waiting for input, or paused.
 
 > Percentages are estimates that update as information becomes available. 100% means the current task response has ended, not that the result has passed independent verification.
+
+<br>
 
 <a id="features"></a>
 
@@ -119,11 +139,15 @@ With your permission, OnTheWay reads an Agent's existing local records and estim
 | **Launch with your Agents** | Enabled by default for authorized Agents after consent, with individual controls available anytime. |
 | **Two interface languages** | Simplified Chinese and English. |
 
+<br>
+
 ### When it helps
 
 - **Development and refactoring:** Follow long-running feature work, repository analysis, and tests.
 - **Translation and research:** Keep track of slide translation, document processing, and research organization with fewer interruptions.
 - **Concurrent tasks:** Monitor multiple Agents in one place and spot tasks that need your attention.
+
+<br>
 
 <a id="modes"></a>
 
@@ -145,6 +169,8 @@ Recorded from the native app using demonstration tasks and accelerated progress 
 
 Switching Modes preserves current progress and applies the selected appearance to both the dashboard and companion windows.
 
+<br>
+
 ### Create your own Mode
 
 Start with an existing style and adjust its colors, animation speed, and supported spacing settings:
@@ -157,11 +183,15 @@ Customizing an existing renderer requires no recompilation. Developers can also 
 
 **[Customization guide](skins/README.en.md) · [Example configuration](skins/examples/sunset-flow.json) · [Rendering interface](skins/native/ProgressSkin.swift)**
 
+<br>
+
 <a id="performance"></a>
 
 ## Lightweight operation
 
 While keeping progress updates timely and estimates grounded in evidence, OnTheWay uses incremental reading, on-demand updates, shared task state, bounded caches, and lightweight native animations to reduce CPU and memory overhead and keep resource usage very low. Actual usage will still vary slightly with your device, task count, and selected Mode. See [Performance notes](https://github.com/JayceChenn/OnTheWay/blob/main/docs/performance.en.md) for measurement methods.
+
+<br>
 
 ## Privacy and permission
 
@@ -173,6 +203,8 @@ While keeping progress updates timely and estimates grounded in evidence, OnTheW
 - You can revoke permission at any time to stop reading that Agent's tasks.
 
 OnTheWay only displays task progress and status. Confirmations, input, and approvals still take place in the original Agent.
+
+<br>
 
 <a id="faq"></a>
 
@@ -194,6 +226,8 @@ No. Both close and minimize hide that companion window while the app continues i
 
 OnTheWay currently targets macOS desktop apps: Codex, Code tasks in the Claude desktop app, and DeepSeek Harness. There is no Windows version or terminal-window attachment support at present.
 
+<br>
+
 <a id="documentation"></a>
 
 ## Documentation and contributions
@@ -204,11 +238,15 @@ The linked detailed guides are currently in Chinese.
 
 [Report a problem or suggest a feature](https://github.com/JayceChenn/OnTheWay/issues), or contribute a new Mode. Please do not include access tokens, full conversations, or unredacted logs. Report security concerns privately through the [security contact](SECURITY.en.md).
 
+<br>
+
 ## License
 
 Code is licensed under the [Apache License 2.0](LICENSE). You may use, modify, and distribute it under that license; retain the applicable license and [attribution notices](NOTICE).
 
 Milk Frog models and animation assets are subject to separate noncommercial terms and are not covered by Apache-2.0. See [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES) for sources and terms.
+
+<br>
 
 ## Independent development
 

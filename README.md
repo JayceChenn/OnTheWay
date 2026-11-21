@@ -25,6 +25,8 @@ Agent 在工作，你可以安心处理其他事情。
 
 OnTheWay 将分散在不同 Agent 中的任务汇总到一个页面，也可以用小巧的浮窗跟随各自的 Agent 窗口。让用户可以直观地查看任务处理进度、识别等待确认/输入的对话，以高效地安排各种并发工作，无需反复查看Agent对话窗
 
+<br>
+
 <a id="demo"></a>
 
 ## 产品演示
@@ -35,23 +37,33 @@ OnTheWay 将分散在不同 Agent 中的任务汇总到一个页面，也可以�
 
 ![多 Agent 并行与当前对话任务](docs/assets/showcase/demo-01-parallel.gif)
 
+<br>
+
 **02 · 跟随工作窗口**
 
 ![调整 Agent 窗口大小，浮窗跟随，并沿窗口边缘拖到右侧](docs/assets/showcase/demo-02-follow.gif)
+
+<br>
 
 **03 · 自由排序，识别等待**
 
 ![拖动任务调整顺序，并查看等待输入提示](docs/assets/showcase/demo-03-organize.gif)
 
+<br>
+
 **04 · 同一份进度，多种呈现**
 
 ![进度连续推进，依次展示经典、吃豆、奶蛙、律动和流光 Mode](docs/assets/showcase/demo-04-modes.gif)
+
+<br>
 
 <a id="quick-start"></a>
 
 ## 快速开始
 
 **支持 Apple Silicon Mac，macOS 13.5 或更新版本。**
+
+<br>
 
 ### 让 Agent 帮你安装
 
@@ -63,6 +75,8 @@ OnTheWay 将分散在不同 Agent 中的任务汇总到一个页面，也可以�
 任务共享授权由我本人在应用中确认，不要代替我授权或修改授权文件。
 ```
 
+<br>
+
 ### 手动安装
 
 1. 从 [Releases](https://github.com/JayceChenn/OnTheWay/releases) 下载 OnTheWay，将应用拖入「应用程序」。
@@ -72,6 +86,8 @@ OnTheWay 将分散在不同 Agent 中的任务汇总到一个页面，也可以�
 运行时和内置 Mode 已随应用打包，无需安装 Node.js、配置 MCP 或提供 API Key。
 
 点击 Dock 图标打开主页面；顶部菜单栏可快速选择 Agent、切换 Mode，以及显示或隐藏浮窗。
+
+<br>
 
 ### 终端安装
 
@@ -93,6 +109,8 @@ OnTheWay 将分散在不同 Agent 中的任务汇总到一个页面，也可以�
 
 [安装、授权、升级与卸载完整指南](docs/guide.md)
 
+<br>
+
 <a id="how-it-works"></a>
 
 ## OnTheWay 如何工作
@@ -102,6 +120,8 @@ OnTheWay 将分散在不同 Agent 中的任务汇总到一个页面，也可以�
 OnTheWay 在获得授权后，读取对应 Agent 已有的本机记录，根据计划、状态和工具活动估算进度，并展示正在进行、等待输入或暂停的任务。
 
 > 百分比属于估算，会随可读取的信息更新。100% 表示本轮任务回复已结束，不代表工作成果已经通过独立验收。
+
+<br>
 
 <a id="features"></a>
 
@@ -119,11 +139,15 @@ OnTheWay 在获得授权后，读取对应 Agent 已有的本机记录，根据�
 | **按需伴随启动** | 获得授权后，为对应 Agent 默认开启；可随时分别调整。 |
 | **双语界面** | 支持简体中文与 English。 |
 
+<br>
+
 ### 适用场景
 
 - **开发与重构：** 构建功能、分析开源项目、执行测试，持续了解长任务状态。
 - **翻译与资料整理：** 翻译课件、处理文档、整理研究材料，减少反复查看。
 - **多任务协作：** 多个 Agent 同时工作，集中查看进度，及时处理需要你参与的步骤。
+
+<br>
 
 <a id="modes"></a>
 
@@ -145,6 +169,8 @@ OnTheWay 在获得授权后，读取对应 Agent 已有的本机记录，根据�
 
 切换 Mode 不会重置进度，所选外观同步应用于主页面和浮窗。
 
+<br>
+
 ### 自定义 Mode
 
 从你喜欢的样式出发，调整配色、动画速度及支持的间距参数：
@@ -157,11 +183,15 @@ OnTheWay 在获得授权后，读取对应 Agent 已有的本机记录，根据�
 
 **[自定义指南](skins/README.md) · [配置示例](skins/examples/sunset-flow.json) · [绘制接口](skins/native/ProgressSkin.swift)**
 
+<br>
+
 <a id="performance"></a>
 
 ## 轻量运行
 
 OnTheWay 在保证进度及时更新、估算有据可循的情况下，采用了增量读取机制、按需更新逻辑、共享任务状态、限制缓存以及轻量原生动画，减少 了计算机的CPU 和内存开销，资源占用极低。不过实际占用仍会随设备、任务数量及所选 Mode 而发生少量变化，测量方法见 [性能说明](https://github.com/JayceChenn/OnTheWay/blob/main/docs/performance.md)。
+
+<br>
 
 ## 隐私与授权
 
@@ -173,6 +203,8 @@ OnTheWay 在保证进度及时更新、估算有据可循的情况下，采用�
 - 可随时撤回授权，停止对应任务读取。
 
 OnTheWay 仅展示任务处理进度和状态，具体的确认、输入和批准操作仍在原 Agent 中完成。
+
+<br>
 
 <a id="faq"></a>
 
@@ -194,6 +226,8 @@ OnTheWay 仅展示任务处理进度和状态，具体的确认、输入和批�
 
 当前面向 macOS 桌面应用，支持 Codex、Claude 桌面的 Code 任务和 DeepSeek Harness；暂不提供 Windows 版本或终端窗口贴靠。
 
+<br>
+
 <a id="documentation"></a>
 
 ## 文档与参与
@@ -202,11 +236,15 @@ OnTheWay 仅展示任务处理进度和状态，具体的确认、输入和批�
 
 欢迎提交[问题和功能建议](https://github.com/JayceChenn/OnTheWay/issues)，或贡献新的 Mode。反馈时请避免上传访问令牌、完整对话或未经脱敏的日志。安全问题请通过 [安全反馈渠道](SECURITY.md) 私下报告。
 
+<br>
+
 ## 开源许可
 
 代码采用 [Apache License 2.0](LICENSE)，允许依许可证使用、修改和分发，请保留适用的许可与[作者声明](NOTICE)。
 
 奶蛙模型及动画素材适用独立的非商业许可，不包含在 Apache-2.0 授权范围内。具体来源与条款见 [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES)。
+
+<br>
 
 ## 独立开发
 
