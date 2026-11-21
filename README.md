@@ -52,8 +52,6 @@ OnTheWay 将分散在不同 Agent 中的任务汇总到一个页面，也可以�
 
 [![OnTheWay 产品演示封面](docs/assets/showcase/ontheway-demo-poster.png)](docs/assets/showcase/ontheway-demo.mp4)
 
-[下载完整视频（55 秒，含配乐与音效）](docs/assets/showcase/ontheway-demo.mp4?raw=true)
-
 </details>
 
 <a id="quick-start"></a>

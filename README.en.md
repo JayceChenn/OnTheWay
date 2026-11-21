@@ -52,8 +52,6 @@ These four GIFs present the complete 55-second demo in sequence; each loops inde
 
 [![OnTheWay product demo cover](docs/assets/showcase/ontheway-demo-poster.png)](docs/assets/showcase/ontheway-demo.mp4)
 
-[Download the full video (55 seconds, with music and sound effects)](docs/assets/showcase/ontheway-demo.mp4?raw=true)
-
 </details>
 
 <a id="quick-start"></a>

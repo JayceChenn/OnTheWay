@@ -13,7 +13,8 @@ included.
   interactions show authorized demonstration tasks; Mode progression is accelerated.
 - `ontheway-demo-poster.png`: product demo cover supplied and approved by the author.
 - `demo-01-parallel.gif` through `demo-04-modes.gif`: contiguous excerpts of the
-  approved video, at its original playback speed, 880 × 495 pixels and 20 fps.
+  approved video, at its original playback speed, 880 × 385 pixels and 20 fps.
+  The top caption area is cropped so the README headings label each excerpt.
   Each loops independently, with no audio. Together they cover the full 55 seconds:
 
   | File | Source interval | Content |
