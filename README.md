@@ -29,7 +29,7 @@ OnTheWay 将分散在不同 Agent 中的任务汇总到一个页面，也可以�
 
 ## 产品演示
 
-以下四段动图按顺序呈现完整的 55 秒产品演示，每段独立循环。使用真实应用界面与演示任务，进度经加速展示。
+以下四段动图使用真实应用界面与演示任务，每段独立循环，进度经加速展示。
 
 **01 · 多 Agent，多项任务**
 
@@ -47,13 +47,6 @@ OnTheWay 将分散在不同 Agent 中的任务汇总到一个页面，也可以�
 
 ![进度连续推进，依次展示经典、吃豆、奶蛙、律动和流光 Mode](docs/assets/showcase/demo-04-modes.gif)
 
-<details>
-<summary>完整视频与封面</summary>
-
-[![OnTheWay 产品演示封面](docs/assets/showcase/ontheway-demo-poster.png)](docs/assets/showcase/ontheway-demo.mp4)
-
-</details>
-
 <a id="quick-start"></a>
 
 ## 快速开始
@@ -66,9 +59,8 @@ OnTheWay 将分散在不同 Agent 中的任务汇总到一个页面，也可以�
 
 ```text
 请帮我安装 OnTheWay，官方仓库：https://github.com/JayceChenn/OnTheWay。
-先阅读仓库 README 和 scripts/install-macos.sh，确认我的 Mac 符合系统要求，再使用该脚本安装最新正式发行的应用。只使用官方仓库的安装包，保留文件校验和 macOS 安全检查；若已安装，保留现有应用与配置。
-安装后打开 OnTheWay，引导我选择要授权的 Agent、浮窗和伴随启动设置。任务共享授权由我本人在应用中确认，不要代替我授权或修改授权文件。
-最后核对应用是否成功安装和启动；如果没有可用的正式安装包、权限不足或遇到错误，请如实告诉我。
+安装后打开 OnTheWay，引导我选择要授权的 Agent、浮窗和伴随启动设置。
+任务共享授权由我本人在应用中确认，不要代替我授权或修改授权文件。
 ```
 
 ### 手动安装

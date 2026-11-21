@@ -15,14 +15,14 @@ included.
 - `demo-01-parallel.gif` through `demo-04-modes.gif`: contiguous excerpts of the
   approved video, at its original playback speed, 880 × 385 pixels and 20 fps.
   The top caption area is cropped so the README headings label each excerpt.
-  Each loops independently, with no audio. Together they cover the full 55 seconds:
+  Each loops independently, with no audio. They span 47 seconds of footage:
 
   | File | Source interval | Content |
   | --- | --- | --- |
-  | `demo-01-parallel.gif` | 0–17.5 s | Brand, parallel tasks and current conversation |
+  | `demo-01-parallel.gif` | 3–17.5 s | Parallel tasks and current conversation |
   | `demo-02-follow.gif` | 17.5–31 s | Window resizing, following and edge dragging |
   | `demo-03-organize.gif` | 31–40 s | Task ordering and input requests |
-  | `demo-04-modes.gif` | 40–55 s | Mode transitions and closing frame |
+  | `demo-04-modes.gif` | 40–50 s | Mode transitions |
 
 ## Product demo audio
 

@@ -29,7 +29,7 @@ OnTheWay brings tasks from different Agents into one dashboard, with compact com
 
 ## Product demo
 
-These four GIFs present the complete 55-second demo in sequence; each loops independently. Recorded from the real app with demonstration tasks and accelerated progress. Interface text and captions are in Chinese.
+These four GIFs show the app in use with demo tasks and accelerated progress. Each loops independently. The interface is shown in Chinese.
 
 **01 · Multiple Agents, multiple tasks**
 
@@ -47,13 +47,6 @@ These four GIFs present the complete 55-second demo in sequence; each loops inde
 
 ![Continuous progress across Classic, Pac-Man, Milk Frog, Rhythm, and Flow Modes](docs/assets/showcase/demo-04-modes.gif)
 
-<details>
-<summary>Full video and cover</summary>
-
-[![OnTheWay product demo cover](docs/assets/showcase/ontheway-demo-poster.png)](docs/assets/showcase/ontheway-demo.mp4)
-
-</details>
-
 <a id="quick-start"></a>
 
 ## Quick start
@@ -66,9 +59,8 @@ Copy this prompt into **Codex, Claude, or DeepSeek Harness** with permission to 
 
 ```text
 Please install OnTheWay from its official repository: https://github.com/JayceChenn/OnTheWay.
-First read the repository README and scripts/install-macos.sh, check that my Mac meets the requirements, then use that script to install the latest published release. Use only official release assets and preserve checksum verification and macOS security checks. If the app is already installed, leave the installation and settings unchanged.
-Open OnTheWay afterward and guide me through selecting authorized Agents, companion windows, and launch-with-Agent settings. I will confirm task-sharing permissions in the app myself; do not grant consent on my behalf or edit permission files.
-Finally, verify that the app is installed and opens successfully. If no published installer is available, permissions are missing, or an error occurs, tell me clearly.
+After installation, open OnTheWay and guide me through choosing which Agents to authorize, which companion windows to show, and which Agents should launch OnTheWay automatically.
+I will confirm task-sharing permissions myself in the app. Do not authorize task sharing on my behalf or edit the permission files.
 ```
 
 ### Install manually
