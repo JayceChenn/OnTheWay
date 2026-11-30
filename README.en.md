@@ -195,6 +195,8 @@ While keeping progress updates timely and estimates grounded in evidence, OnTheW
 
 ## Privacy and permission
 
+[Read the full privacy policy](docs/privacy.en.md)
+
 **Local processing. No task information uploaded. No extra task tokens consumed.**
 
 - On first use, you choose which Agents OnTheWay may read.
