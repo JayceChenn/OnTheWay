@@ -139,16 +139,23 @@ protocol ProgressSkinRendering: AnyObject {
 
 enum ProgressSkinRenderers {
     // Extension point: add a factory here and use its key as the JSON renderer value.
-    static let factories: [String: (ProgressSkinDefinition) -> ProgressSkinRendering] = [
+    static let factories: [String: (ProgressSkinDefinition) -> ProgressSkinRendering] = {
+        var entries: [String: (ProgressSkinDefinition) -> ProgressSkinRendering] = [
         "classic": { ClassicProgressSkin($0) }, "pacman": { PacmanProgressSkin($0) },
         "dj": { DJProgressSkin($0) }, "flow": { FlowProgressSkin($0) },
-        "milkfrog": { makeMilkFrog($0, frames: MilkFrogFrames.shared) },
         "dna": { DNAProgressSkin($0) }, "ecg": { ECGProgressSkin($0) }
-    ]
+        ]
+        #if !APPSTORE
+        entries["milkfrog"] = { makeMilkFrog($0, frames: MilkFrogFrames.shared) }
+        #endif
+        return entries
+    }()
+    #if !APPSTORE
     static func makeMilkFrog(_ definition: ProgressSkinDefinition, frames: MilkFrogFrames?) -> ProgressSkinRendering {
         guard let frames else { return ClassicProgressSkin(.classic) }
         return MilkFrogSpriteSkin(definition, frames: frames)
     }
+    #endif
     static func make(_ skin: ProgressSkinDefinition) -> ProgressSkinRendering { (factories[skin.renderer] ?? factories["classic"]!)(skin) }
     static func hasAnimations(_ layer: CALayer) -> Bool {
         !(layer.animationKeys() ?? []).isEmpty || (layer.sublayers ?? []).contains(where: hasAnimations)

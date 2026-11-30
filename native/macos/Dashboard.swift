@@ -432,6 +432,9 @@ final class DashboardWindowController: NSWindowController, NSWindowDelegate, NST
             sectionRule()
             text("隐私安全与资源开销", "Privacy and resource use", heading: true).identifier = NSUserInterfaceItemIdentifier("about-privacy-heading")
             text("本机处理，不保存对话正文、不上传任务数据、不额外调用模型或消耗 Token。且工具采用轻量动画与按需更新逻辑，实际资源占用极低。", "Everything is processed locally. No conversation text is stored, no task data is uploaded, and no extra model calls or tokens are used. Lightweight animations and on-demand updates keep resource usage extremely low.")
+            let policy = NSButton(title: L10n.t("阅读隐私政策", "Read the privacy policy"), target: self, action: #selector(openPrivacyPolicy))
+            policy.identifier = NSUserInterfaceItemIdentifier("about-privacy-policy")
+            stack.addArrangedSubview(policy)
             sectionRule()
             text("独立开发", "Independently developed", heading: true).identifier = NSUserInterfaceItemIdentifier("about-developer-heading")
             let credit = text("由 @0xJayceChen 设计与开发。", "Designed and developed by @0xJayceChen.")
@@ -445,6 +448,12 @@ final class DashboardWindowController: NSWindowController, NSWindowDelegate, NST
         }
         synchronizeNavigation()
         content.layoutSubtreeIfNeeded(); detailPage.contentView.scroll(to: .zero)
+    }
+    @objc private func openPrivacyPolicy() {
+        let file = L10n.isEnglish ? "privacy.en.md" : "privacy.md"
+        if let url = URL(string: "https://github.com/JayceChenn/OnTheWay/blob/main/docs/" + file) {
+            NSWorkspace.shared.open(url)
+        }
     }
     func modesDidReload() { if page == .modes { buildDetails() } }
     func synchronizeNavigation() {

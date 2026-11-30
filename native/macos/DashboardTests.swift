@@ -293,6 +293,8 @@ enum DashboardTests {
             let tagline = aboutViews.first { $0.identifier?.rawValue == "about-tagline" } as! NSTextField
             precondition(tagline.font?.pointSize == 13 && tagline.textColor == .secondaryLabelColor)
             precondition((tagline.attributedStringValue.attribute(.foregroundColor, at: 0, effectiveRange: nil) as? NSColor) == .secondaryLabelColor, "Attributed subtitle must actually render in the softer color")
+            let policy = aboutViews.first { $0.identifier?.rawValue == "about-privacy-policy" } as! NSButton
+            precondition(policy.title == (language == "en" ? "Read the privacy policy" : "阅读隐私政策") && policy.action != nil)
             let contact = aboutViews.first { $0.identifier?.rawValue == "about-contact" } as! NSTextField
             precondition(contact.stringValue == "Contact Me — 0xjaycechen@gmail.com" && contact.action == nil)
             precondition(contact.font?.pointSize == 13 && contact.textColor == .labelColor)

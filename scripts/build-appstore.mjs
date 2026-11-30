@@ -90,7 +90,7 @@ await mkdir(join(root, '.ontheway/swift-cache'), { recursive: true });
 
 const sandbox = join(root, 'appstore/AppStoreSandbox.swift');
 const lifecycle = join(root, 'native/macos/AgentLifecycle.swift');
-swift([...brandSources, ...skinSources, sandbox, lifecycle, ...['WindowPlacement', 'OnTheWay', 'Dashboard'].map(n => join(root, `native/macos/${n}.swift`))],
+swift([...brandSources, ...skinSources.filter(path => !path.endsWith('/MilkFrogSpriteSkin.swift')), sandbox, lifecycle, ...['WindowPlacement', 'OnTheWay', 'Dashboard'].map(n => join(root, `native/macos/${n}.swift`))],
   join(bundle, 'Contents/MacOS/OnTheWay'));
 swift([...brandSources, sandbox, lifecycle, join(root, 'native/macos/AgentLauncherMain.swift')], join(helper, 'Contents/MacOS/OnTheWayLauncher'));
 
@@ -105,7 +105,7 @@ for (const directory of ['src', 'web', 'integrations']) await cp(join(root, dire
 await mkdir(join(resources, 'service/appstore'), { recursive: true });
 await copyFile(join(root, 'appstore/service.mjs'), join(resources, 'service/appstore/service.mjs'));
 await copyFile(join(root, 'appstore/PrivacyInfo.xcprivacy'), join(resources, 'PrivacyInfo.xcprivacy'));
-await bundleSkins(bundle);
+await bundleSkins(bundle, { appStore: true });
 await bundleBrand(bundle);
 await writeFile(join(resources, 'BuildInfo.json'), JSON.stringify({ ...buildInfo, distribution: 'mac-app-store' }, null, 2) + '\n');
 for (const name of ['BuildInfo.json', 'OnTheWay.icns', 'LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES']) await copyFile(join(resources, name), join(helper, 'Contents/Resources', name));
