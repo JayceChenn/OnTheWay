@@ -31,29 +31,29 @@ OnTheWay brings tasks from different Agents into one dashboard, with compact com
 
 ## Product demo
 
-These four GIFs show the app in use with demo tasks and accelerated progress. Each loops independently. The interface is shown in Chinese.
+These four GIFs show the app in use with demo tasks and accelerated progress. Each clip loops independently.
 
 **01 · Multiple Agents, multiple tasks**
 
-![Parallel Agent tasks and the current conversation](docs/assets/showcase/demo-01-parallel.gif)
+![Parallel Agent tasks and the current conversation](docs/assets/showcase/demo-01-parallel-en.gif)
 
 <br>
 
 **02 · Follows your work window**
 
-![Resize the Agent window, then drag its companion window along the edge to the right side](docs/assets/showcase/demo-02-follow.gif)
+![Resize the Agent window, then drag its companion window along the edge to the right side](docs/assets/showcase/demo-02-follow-en.gif)
 
 <br>
 
 **03 · Reorder tasks, spot input requests**
 
-![Drag tasks to reorder them and see the waiting-for-input indicator](docs/assets/showcase/demo-03-organize.gif)
+![Drag tasks to reorder them and see the waiting-for-input indicator](docs/assets/showcase/demo-03-organize-en.gif)
 
 <br>
 
 **04 · One progress, many expressions**
 
-![Continuous progress across Classic, Pac-Man, Milk Frog, Rhythm, and Flow Modes](docs/assets/showcase/demo-04-modes.gif)
+![Continuous progress across Classic, Pac-Man, Milk Frog, Rhythm, and Flow Modes](docs/assets/showcase/demo-04-modes-en.gif)
 
 <br>
 
