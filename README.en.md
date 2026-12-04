@@ -121,7 +121,7 @@ The installer preserves macOS security checks and does not change task-sharing p
 
 ### Install on Windows
 
-**Windows 11 (x64 or ARM64).** The ZIP packages are currently in the Windows Desktop release draft. Collaborators with repository write access can download them from [Releases](https://github.com/JayceChenn/OnTheWay/releases).
+**Windows 11 (x64 or ARM64).** Download the ZIP for your PC from the [Windows release](https://github.com/JayceChenn/OnTheWay/releases/tag/v0.1.0-windows.1).
 
 <br>
 
@@ -131,7 +131,7 @@ Copy this prompt into **Codex, Claude, or DeepSeek Harness** on your Windows PC:
 
 ```text
 Please install OnTheWay on this Windows 11 PC from https://github.com/JayceChenn/OnTheWay.
-Use the Windows Desktop release draft if my GitHub account has access, or ask me for the ZIP and SHA256SUMS.txt I downloaded. Choose the package for my system architecture, verify its checksum, extract it, and open OnTheWay.exe.
+Download the ZIP for my system architecture and SHA256SUMS.txt from the same official Windows release. Verify the checksum, extract the entire ZIP, and open OnTheWay.exe.
 Guide me through choosing my Agents, companion windows, and launch settings. I will confirm task-sharing permissions in the app myself. Do not edit the permission files.
 ```
 
@@ -139,7 +139,7 @@ Guide me through choosing my Agents, companion windows, and launch settings. I w
 
 #### Install manually
 
-1. Open **Settings → System → About → System type**. In the Windows Desktop draft, download `OnTheWay-0.1.0-Windows-x64.zip` for an Intel or AMD PC, or `OnTheWay-0.1.0-Windows-arm64.zip` for an Arm PC.
+1. Open **Settings → System → About → System type**. On the [Windows release page](https://github.com/JayceChenn/OnTheWay/releases/tag/v0.1.0-windows.1), download `OnTheWay-0.1.0-Windows-x64.zip` for an Intel or AMD PC, or `OnTheWay-0.1.0-Windows-arm64.zip` for an Arm PC.
 2. Right-click the ZIP, choose **Extract All**, and extract it to a permanent folder. Open `OnTheWay.exe` in that folder.
 3. Choose which Agents may share task records. Start a task in an authorized Agent to see its companion window. Click the OnTheWay notification-area icon to open the dashboard.
 
@@ -147,7 +147,7 @@ Guide me through choosing my Agents, companion windows, and launch settings. I w
 
 #### Install from PowerShell
 
-Download the ZIP for your architecture and `SHA256SUMS.txt` from the same draft into one folder. Run the commands below in PowerShell and paste the full path to the ZIP when prompted. This checks the download and installs it in `%LOCALAPPDATA%\Programs\OnTheWay` for your user account. If that folder already exists, the commands stop before installation.
+Download the ZIP for your architecture and `SHA256SUMS.txt` from the [Windows release page](https://github.com/JayceChenn/OnTheWay/releases/tag/v0.1.0-windows.1) into one folder. Run the commands below in PowerShell and paste the full path to the ZIP when prompted. This checks the download and installs it in `%LOCALAPPDATA%\Programs\OnTheWay` for your user account. If that folder already exists, the commands stop before installation.
 
 ```powershell
 $ErrorActionPreference = 'Stop'
