@@ -61,11 +61,17 @@ OnTheWay 将分散在不同 Agent 中的任务汇总到一个页面，也可以�
 
 ## 快速开始
 
-**系统支持** · Apple Silicon Mac（macOS 13.5 或更新版本）、Windows 11（x64、ARM64）。macOS 版已公开下载，Windows 安装包目前仅在 GitHub 的 Release 草稿中提供。
+[macOS 安装](#install-macos) · [Windows 安装](#install-windows)
+
+<a id="install-macos"></a>
+
+### macOS 安装
+
+**支持 Apple Silicon Mac，macOS 13.5 或更新版本。**
 
 <br>
 
-### 让 Agent 帮你安装
+#### 让 Agent 帮你安装
 
 将下面的指令直接复制给具备本机操作权限的 **Codex、Claude 或 DeepSeek Harness**，让 Agent 帮你完成安装并引导配置：
 
@@ -77,21 +83,19 @@ OnTheWay 将分散在不同 Agent 中的任务汇总到一个页面，也可以�
 
 <br>
 
-### 手动安装
+#### 手动安装
 
-1. 根据操作系统选择安装包。
-   - **macOS**：从 [Releases](https://github.com/JayceChenn/OnTheWay/releases) 下载磁盘映像，打开后将 OnTheWay 拖入「应用程序」。
-   - **Windows 11**：有仓库写入权限的协作者可从 Windows Desktop 草稿下载 ZIP。Intel 或 AMD 电脑选 `OnTheWay-0.1.0-Windows-x64.zip`，Arm 电脑选 `OnTheWay-0.1.0-Windows-arm64.zip`。不确定时，可在「设置 → 系统 → 系统信息」查看系统类型。将 ZIP 全部解压到固定目录，双击 `OnTheWay.exe`。
+1. 从 [Releases](https://github.com/JayceChenn/OnTheWay/releases) 下载磁盘映像，打开后将 OnTheWay 拖入「应用程序」。
 2. 打开应用，选择允许共享任务信息的 Agent。
 3. 在对应 Agent 中开始任务，查看主页面或浮窗中的进度。
 
 运行时和内置 Mode 已随应用打包，无需安装 Node.js、配置 MCP 或提供 API Key。
 
-macOS 点击 Dock 图标打开主页面，Windows 点击通知区域图标。macOS 菜单栏和 Windows 托盘菜单均可选择 Agent、切换 Mode 及显示或隐藏浮窗。
+点击 Dock 图标打开主页面。通过 macOS 菜单栏可以选择 Agent、切换 Mode 及显示或隐藏浮窗。
 
 <br>
 
-### 终端安装
+#### 终端安装
 
 在 macOS 上复制以下命令到终端，即可下载最新正式发行的安装包，完成校验后安装到 `~/Applications` 并打开应用。无需管理员密码、Homebrew 或 Node.js；已有安装不会被覆盖。
 
@@ -110,6 +114,61 @@ macOS 点击 Dock 图标打开主页面，Windows 点击通知区域图标。mac
 安装脚本会保留 macOS 安全检查，不修改任务共享授权。首次打开后，由你选择允许读取哪些 Agent。脚本源码见 [install-macos.sh](scripts/install-macos.sh)。
 
 [安装、授权、升级与卸载完整指南](docs/guide.md)
+
+<br>
+
+<a id="install-windows"></a>
+
+### Windows 安装
+
+**支持 Windows 11（x64、ARM64）。** 安装包目前保存在 Windows Desktop 发行草稿中，有仓库写入权限的协作者可以从 [Releases](https://github.com/JayceChenn/OnTheWay/releases) 下载。
+
+<br>
+
+#### 让 Agent 帮你安装
+
+将下面的指令复制给 Windows 电脑上的 **Codex、Claude 或 DeepSeek Harness**：
+
+```text
+请帮我在这台 Windows 11 电脑上安装 OnTheWay，官方仓库：https://github.com/JayceChenn/OnTheWay。
+如果我的 GitHub 账号可以访问 Windows Desktop 发行草稿，请下载适合本机架构的 ZIP 和 SHA256SUMS.txt；也可以向我索取已下载的这两个文件。校验通过后，完整解压并打开 OnTheWay.exe。
+请引导我选择 Agent、浮窗和伴随启动设置。任务共享授权由我本人在应用中确认，不要修改授权文件。
+```
+
+<br>
+
+#### 手动安装
+
+1. 在「设置 → 系统 → 系统信息」查看系统类型。打开 Windows Desktop 发行草稿，Intel 或 AMD 电脑下载 `OnTheWay-0.1.0-Windows-x64.zip`，Arm 电脑下载 `OnTheWay-0.1.0-Windows-arm64.zip`。
+2. 右键 ZIP，选择「全部解压」，解压到固定文件夹，再双击其中的 `OnTheWay.exe`。
+3. 在应用中选择允许共享任务记录的 Agent。发起任务后即可查看对应浮窗，点击 Windows 通知区域的 OnTheWay 图标可打开主页面。
+
+<br>
+
+#### 通过 PowerShell 安装
+
+从同一份发行草稿下载对应架构的 ZIP 和 `SHA256SUMS.txt`，放在同一文件夹。在 PowerShell 中运行以下命令，按提示粘贴 ZIP 的完整路径。命令会先校验文件，再安装到当前用户的 `%LOCALAPPDATA%\Programs\OnTheWay`。如果安装目录已存在，命令会在安装前停止。
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$zip = Get-Item -LiteralPath (Read-Host 'ZIP path').Trim('"')
+$sums = Join-Path $zip.DirectoryName 'SHA256SUMS.txt'
+$entry = @(Get-Content -LiteralPath $sums | Where-Object { ($_ -split '\s+', 2)[1] -ceq $zip.Name })
+if ($entry.Count -ne 1 -or ($entry[0] -split '\s+')[0] -ne (Get-FileHash -LiteralPath $zip.FullName -Algorithm SHA256).Hash) {
+    throw 'ZIP checksum mismatch'
+}
+$parent = New-Item -ItemType Directory -Force -Path (Join-Path $env:LOCALAPPDATA 'Programs')
+$app = Join-Path $parent.FullName 'OnTheWay'
+if (Test-Path -LiteralPath $app) { throw "Install folder already exists: $app" }
+$stage = Join-Path $parent.FullName ([guid]::NewGuid().ToString())
+try {
+    Expand-Archive -LiteralPath $zip.FullName -DestinationPath $stage
+    [IO.Directory]::Move($stage, $app)
+    Start-Process -FilePath (Join-Path $app 'OnTheWay.exe')
+} finally {
+    if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }
+}
+```
 
 <br>
 
