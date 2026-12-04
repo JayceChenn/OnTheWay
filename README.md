@@ -8,7 +8,7 @@
 
 ### 让等待有迹可循。
 
-为 macOS 上 Codex、Claude 和 DeepSeek Harness 的任务处理实现进度可视化。<br>
+为 macOS 和 Windows 上 Codex、Claude 和 DeepSeek Harness 的任务处理实现进度可视化。<br>
 无论是短时对话还是长时任务，用户都能随时通过本工具直观地了解到Agent的任务处理进度与推进状态。
 
 **多 Agent 并行 · 原生桌面浮窗 · 七款进度条 Mode · 本机处理 · 无额外 Token 消耗**
@@ -61,7 +61,7 @@ OnTheWay 将分散在不同 Agent 中的任务汇总到一个页面，也可以�
 
 ## 快速开始
 
-**支持 Apple Silicon Mac，macOS 13.5 或更新版本。**
+**支持 Apple Silicon Mac（macOS 13.5 或更新版本）和 Windows 11（x64、ARM64）。**
 
 <br>
 
@@ -79,19 +79,19 @@ OnTheWay 将分散在不同 Agent 中的任务汇总到一个页面，也可以�
 
 ### 手动安装
 
-1. 从 [Releases](https://github.com/JayceChenn/OnTheWay/releases) 下载 OnTheWay，将应用拖入「应用程序」。
+1. 从 [Releases](https://github.com/JayceChenn/OnTheWay/releases) 下载 OnTheWay。macOS 将应用拖入「应用程序」。Windows 按系统架构下载 ZIP，全部解压到固定目录，双击 `OnTheWay.exe`。
 2. 打开应用，选择允许共享任务信息的 Agent。
 3. 在对应 Agent 中开始任务，查看主页面或浮窗中的进度。
 
 运行时和内置 Mode 已随应用打包，无需安装 Node.js、配置 MCP 或提供 API Key。
 
-点击 Dock 图标打开主页面；顶部菜单栏可快速选择 Agent、切换 Mode，以及显示或隐藏浮窗。
+macOS 点击 Dock 图标打开主页面，Windows 点击通知区域图标。macOS 菜单栏和 Windows 托盘菜单均可选择 Agent、切换 Mode 及显示或隐藏浮窗。
 
 <br>
 
 ### 终端安装
 
-复制以下命令到终端，即可下载最新正式发行的安装包，完成校验后安装到 `~/Applications` 并打开应用。无需管理员密码、Homebrew 或 Node.js；已有安装不会被覆盖。
+在 macOS 上复制以下命令到终端，即可下载最新正式发行的安装包，完成校验后安装到 `~/Applications` 并打开应用。无需管理员密码、Homebrew 或 Node.js；已有安装不会被覆盖。
 
 ```sh
 (
@@ -226,7 +226,7 @@ OnTheWay 仅展示任务处理进度和状态，具体的确认、输入和批�
 
 **支持 Windows 或终端中的 Agent 吗？**
 
-当前面向 macOS 桌面应用，支持 Codex、Claude 桌面的 Code 任务和 DeepSeek Harness；暂不提供 Windows 版本或终端窗口贴靠。
+支持 macOS 和 Windows 上的 Codex、Claude 桌面的 Code 任务和 DeepSeek Harness。浮窗贴靠相应的桌面应用窗口。
 
 <br>
 

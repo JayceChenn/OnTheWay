@@ -53,3 +53,31 @@ jobs:
             dist/*.zip
             dist/SHA256SUMS
             dist/release-manifest.json
+
+  windows:
+    name: Windows desktop package
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compile and package the native desktop application
+        shell: pwsh
+        run: |
+          python scripts/compile-windows.py
+          if ($LASTEXITCODE) { throw 'WPF build failed' }
+          $archive = Join-Path $env:RUNNER_TEMP 'node-win.zip'
+          Invoke-WebRequest 'https://nodejs.org/dist/v26.12.1/node-v26.12.1-win-x64.zip' -OutFile $archive
+          python scripts/package-windows.py x64 $archive --desktop build/windows/OnTheWay.exe
+          if ($LASTEXITCODE) { throw 'Packaging failed' }
+      - name: Verify the extracted desktop service
+        shell: pwsh
+        run: |
+          $app = Join-Path $env:RUNNER_TEMP 'OnTheWay desktop'
+          Expand-Archive (Get-ChildItem dist/windows/*.zip).FullName $app
+          if (-not (Test-Path "$app/OnTheWay.exe")) { throw 'Desktop entry point missing' }
+          New-Item -ItemType Directory -Path "$app/tests" | Out-Null
+          Copy-Item tests/windows-desktop.test.mjs "$app/tests/"
+          & "$app/runtime/node.exe" --test "$app/tests/windows-desktop.test.mjs"
+          if ($LASTEXITCODE) { throw 'Packaged service tests failed' }
