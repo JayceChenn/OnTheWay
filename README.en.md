@@ -61,13 +61,19 @@ These four GIFs show the app in use with demo tasks and accelerated progress. Ea
 
 ## Quick start
 
-**Supported systems** · Apple Silicon Mac running macOS 13.5 or later, and Windows 11 (x64 or ARM64). The macOS download is public. Windows packages are currently available in a GitHub release draft.
+[macOS](#install-macos) · [Windows](#install-windows)
+
+<a id="install-macos"></a>
+
+### Install on macOS
+
+**Apple Silicon Mac running macOS 13.5 or later.**
 
 <br>
 
-### Ask your Agent to install it
+#### Ask your Agent to install it
 
-Copy this prompt into **Codex, Claude, or DeepSeek Harness** with permission to operate on your computer. Your Agent can install the app and guide you through setup:
+Copy this prompt into **Codex, Claude, or DeepSeek Harness** with permission to operate on your Mac. Your Agent can install the app and guide you through setup:
 
 ```text
 Please install OnTheWay from its official repository: https://github.com/JayceChenn/OnTheWay.
@@ -77,21 +83,19 @@ I will confirm task-sharing permissions myself in the app. Do not authorize task
 
 <br>
 
-### Install manually
+#### Install manually
 
-1. Choose the package for your operating system.
-   - **macOS** — Download the disk image from [Releases](https://github.com/JayceChenn/OnTheWay/releases), open it, and drag OnTheWay into Applications.
-   - **Windows 11** — Collaborators with repository write access can download the ZIP from the Windows Desktop release draft. Choose `OnTheWay-0.1.0-Windows-x64.zip` for Intel or AMD, or `OnTheWay-0.1.0-Windows-arm64.zip` for Arm. To check, open **Settings → System → About → System type**. Extract the entire ZIP to a permanent folder and double-click `OnTheWay.exe`.
+1. Download the disk image from [Releases](https://github.com/JayceChenn/OnTheWay/releases), open it, and drag OnTheWay into Applications.
 2. Open the app and choose which Agents may share task information.
 3. Start a task in an authorized Agent and view its progress in the dashboard or companion window.
 
 The runtime and built-in Modes are included. No Node.js installation, MCP configuration, or API key is required.
 
-Click the macOS Dock icon or Windows notification-area icon to open the dashboard. Use the macOS menu bar or Windows tray menu to select Agents, switch Modes, and show or hide companion windows.
+Click the Dock icon to open the dashboard. Use the macOS menu bar to select Agents, switch Modes, and show or hide companion windows.
 
 <br>
 
-### Install from Terminal
+#### Install from Terminal
 
 On macOS, copy this command into Terminal to download the latest published release, verify it, install it in `~/Applications`, and open the app. No administrator password, Homebrew, or Node.js is required. Existing installations are left unchanged.
 
@@ -110,6 +114,61 @@ On macOS, copy this command into Terminal to download the latest published relea
 The installer preserves macOS security checks and does not change task-sharing permissions. Choose which Agents to authorize when the app first opens. See the [installer source](scripts/install-macos.sh).
 
 [Full installation, permissions, upgrade and uninstall guide](docs/guide.en.md)
+
+<br>
+
+<a id="install-windows"></a>
+
+### Install on Windows
+
+**Windows 11 (x64 or ARM64).** The ZIP packages are currently in the Windows Desktop release draft. Collaborators with repository write access can download them from [Releases](https://github.com/JayceChenn/OnTheWay/releases).
+
+<br>
+
+#### Ask your Agent to install it
+
+Copy this prompt into **Codex, Claude, or DeepSeek Harness** on your Windows PC:
+
+```text
+Please install OnTheWay on this Windows 11 PC from https://github.com/JayceChenn/OnTheWay.
+Use the Windows Desktop release draft if my GitHub account has access, or ask me for the ZIP and SHA256SUMS.txt I downloaded. Choose the package for my system architecture, verify its checksum, extract it, and open OnTheWay.exe.
+Guide me through choosing my Agents, companion windows, and launch settings. I will confirm task-sharing permissions in the app myself. Do not edit the permission files.
+```
+
+<br>
+
+#### Install manually
+
+1. Open **Settings → System → About → System type**. In the Windows Desktop draft, download `OnTheWay-0.1.0-Windows-x64.zip` for an Intel or AMD PC, or `OnTheWay-0.1.0-Windows-arm64.zip` for an Arm PC.
+2. Right-click the ZIP, choose **Extract All**, and extract it to a permanent folder. Open `OnTheWay.exe` in that folder.
+3. Choose which Agents may share task records. Start a task in an authorized Agent to see its companion window. Click the OnTheWay notification-area icon to open the dashboard.
+
+<br>
+
+#### Install from PowerShell
+
+Download the ZIP for your architecture and `SHA256SUMS.txt` from the same draft into one folder. Run the commands below in PowerShell and paste the full path to the ZIP when prompted. This checks the download and installs it in `%LOCALAPPDATA%\Programs\OnTheWay` for your user account. If that folder already exists, the commands stop before installation.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$zip = Get-Item -LiteralPath (Read-Host 'ZIP path').Trim('"')
+$sums = Join-Path $zip.DirectoryName 'SHA256SUMS.txt'
+$entry = @(Get-Content -LiteralPath $sums | Where-Object { ($_ -split '\s+', 2)[1] -ceq $zip.Name })
+if ($entry.Count -ne 1 -or ($entry[0] -split '\s+')[0] -ne (Get-FileHash -LiteralPath $zip.FullName -Algorithm SHA256).Hash) {
+    throw 'ZIP checksum mismatch'
+}
+$parent = New-Item -ItemType Directory -Force -Path (Join-Path $env:LOCALAPPDATA 'Programs')
+$app = Join-Path $parent.FullName 'OnTheWay'
+if (Test-Path -LiteralPath $app) { throw "Install folder already exists: $app" }
+$stage = Join-Path $parent.FullName ([guid]::NewGuid().ToString())
+try {
+    Expand-Archive -LiteralPath $zip.FullName -DestinationPath $stage
+    [IO.Directory]::Move($stage, $app)
+    Start-Process -FilePath (Join-Path $app 'OnTheWay.exe')
+} finally {
+    if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }
+}
+```
 
 <br>
 
