@@ -8,7 +8,7 @@
 
 ### See progress while you wait.
 
-Visualize task progress in Codex, Claude, and DeepSeek Harness on macOS and Windows.<br>
+Visualize task progress in Codex, Claude, and DeepSeek Harness on your computer.<br>
 Whether it is a quick conversation or a long-running task, OnTheWay lets you see how your Agent's work is progressing at any time.
 
 **Multiple Agents · Native companion windows · Seven progress bar Modes · Local processing · No extra token usage**
