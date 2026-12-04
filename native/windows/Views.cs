@@ -171,12 +171,12 @@ namespace OnTheWay
             return w.ShowDialog() == true ? boxes.Where(b => b.IsChecked == true).Select(b => (string)b.Tag).ToList() : new List<string>();
         }
 
-        public static ProgressLane Lane(Desktop d, TaskRow t)
+        public static ProgressLane Lane(Desktop d, TaskRow t, bool dashboard = false)
         {
             Tuple<double, double> state;
             if (!d.Motion.TryGetValue(t.identity, out state))
                 state = Tuple.Create(t.percent, ProgressLane.Now);
-            return new ProgressLane(t, d.Mode, state.Item1, state.Item2);
+            return new ProgressLane(t, d.Mode, state.Item1, state.Item2, dashboard);
         }
 
         public static Border Badge(Desktop d, string title)
@@ -237,18 +237,21 @@ namespace OnTheWay
 
         public static Action Animate(Window win, List<ProgressLane> lanes)
         {
-            var timer = new DispatcherTimer(DispatcherPriority.Background)
-            {
-                Interval = TimeSpan.FromMilliseconds(65)
-            };
+            var frameInterval = TimeSpan.FromMilliseconds(1000.0 / 30);
+            var occlusionInterval = TimeSpan.FromMilliseconds(200);
+            var timer = new DispatcherTimer(DispatcherPriority.Background) { Interval = frameInterval };
             timer.Tick += (s, e) =>
             {
                 if (win.WindowState == WindowState.Minimized || !win.IsVisible || lanes.Count == 0 || !SystemParameters.ClientAreaAnimation)
                     return;
                 if (!Anchors.Exposed(win))
+                {
+                    if (timer.Interval != occlusionInterval) timer.Interval = occlusionInterval;
                     return;
+                }
+                if (timer.Interval != frameInterval) timer.Interval = frameInterval;
                 foreach (var l in lanes)
-                    if (l.IsVisible && l.ActualWidth > 0 && l.TranslatePoint(new Point(0, l.ActualHeight), win).Y >= 0 && l.TranslatePoint(new Point(), win).Y <= win.ActualHeight)
+                    if (l.NeedsFrame(ProgressLane.Now) && l.IsVisible && l.ActualWidth > 0 && l.TranslatePoint(new Point(0, l.ActualHeight), win).Y >= 0 && l.TranslatePoint(new Point(), win).Y <= win.ActualHeight)
                         l.InvalidateVisual();
             };
             Action sync = () =>
@@ -690,7 +693,7 @@ namespace OnTheWay
                     title.ToolTip = task.title;
                     top.Children.Add(title);
                     p.Children.Add(Ui.Text(Files.Name(id) + " · " + Ui.State(d, task.status), 11, false, Ui.Gray));
-                    var bar = Ui.Lane(d, task);
+                    var bar = Ui.Lane(d, task, true);
                     lanes.Add(bar);
                     p.Children.Add(bar);
                     Ui.Rule(p);
@@ -703,7 +706,8 @@ namespace OnTheWay
 
     sealed class Companion : Window
     {
-        const double TaskRowHeight = 32;
+        bool compact;
+        double rowHeight = 32;
         readonly Desktop d;
         readonly string id;
         readonly List<ProgressLane> lanes = new List<ProgressLane>();
@@ -818,7 +822,16 @@ namespace OnTheWay
             scroll.VerticalScrollBarVisibility = ScrollBarVisibility.Disabled;
             scroll.Content = rows;
             scrollLayer.Child = scroll;
-            body.SizeChanged += (s, e) => { if (e.HeightChanged) UpdateTaskScrolling(); };
+            body.SizeChanged += (s, e) =>
+            {
+                bool narrow = e.NewSize.Width > 0 && e.NewSize.Width + 18 < 320;
+                if (e.WidthChanged && narrow != compact)
+                {
+                    compact = narrow;
+                    Refresh();
+                }
+                if (e.HeightChanged) UpdateTaskScrolling();
+            };
             sorting = new TaskSorting(d,scroll,Refresh,this);
             PreviewMouseLeftButtonDown += BeginResize;
             PreviewMouseMove += UpdateResize;
@@ -912,7 +925,7 @@ namespace OnTheWay
         {
             // Compare the rows and their viewport in physical pixels, including at fractional DPI.
             double scale = VisualTreeHelper.GetDpi(body).DpiScaleY;
-            bool overflows = Math.Round(rows.Children.Count * TaskRowHeight * scale) > Math.Round(body.ActualHeight * scale);
+            bool overflows = Math.Round(rows.Children.Count * rowHeight * scale) > Math.Round(body.ActualHeight * scale);
             var visibility = overflows ? ScrollBarVisibility.Auto : ScrollBarVisibility.Disabled;
             if (scroll.VerticalScrollBarVisibility != visibility)
                 scroll.VerticalScrollBarVisibility = visibility;
@@ -944,7 +957,8 @@ namespace OnTheWay
 
             rows.Children.Clear();
             lanes.Clear();
-            ContentHeight = 46 + Math.Max(1, Math.Min(tasks.Length, 8)) * TaskRowHeight;
+            rowHeight = compact && tasks.Length > 0 ? 36 + ProgressLane.LaneHeight(d.Mode.renderer) : 32;
+            ContentHeight = 46 + Math.Max(1, Math.Min(tasks.Length, 8)) * rowHeight;
             if (!verified || success)
             {
                 body.Children.Clear();
@@ -972,20 +986,34 @@ namespace OnTheWay
             {
                 var grid = new Grid
                 {
-                    Height = TaskRowHeight,
+                    Height = rowHeight,
                     Background = Brushes.Transparent,
                     Margin = new Thickness(3, 0, 5, 0)
                 };
-                grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-                grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+                grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(2, GridUnitType.Star) });
+                if (!compact)
+                    grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(3, GridUnitType.Star) });
+                else
+                {
+                    grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+                    grid.RowDefinitions.Add(new RowDefinition());
+                }
                 grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
                 var name = Ui.Text(task.title, 12);
                 name.ToolTip = task.title;
                 grid.Children.Add(name);
                 var lane = Ui.Lane(d, task);
                 lanes.Add(lane);
-                Grid.SetColumn(lane, 1);
-                lane.Margin = new Thickness(12, 0, 12, 0);
+                if (compact)
+                {
+                    Grid.SetRow(lane, 1);
+                    Grid.SetColumnSpan(lane, 2);
+                }
+                else
+                {
+                    Grid.SetColumn(lane, 1);
+                    lane.Margin = new Thickness(8, 0, 8, 0);
+                }
                 grid.Children.Add(lane);
                 if (task.status == "waiting")
                 {
@@ -996,14 +1024,14 @@ namespace OnTheWay
                     double full = measure.DesiredSize.Width;
                     label.Measure(new Size(double.PositiveInfinity, 40));
                     double badge = label.DesiredSize.Width;
-                    grid.SizeChanged += (s, e) => text.Text = (grid.ActualWidth - badge) / 2 < full ? "↵" : Ui.State(d, "waiting");
-                    Grid.SetColumn(label, 2);
+                    grid.SizeChanged += (s, e) => text.Text = compact && grid.ActualWidth - badge < full ? "↵" : Ui.State(d, "waiting");
+                    Grid.SetColumn(label, compact ? 1 : 2);
                     grid.Children.Add(label);
                 }
                 else
                 {
                     var val = Ui.Text(task.status == "failed" ? Ui.State(d, "failed") : (task.approximate ? "≈" : "") + task.percent + "%", 12);
-                    Grid.SetColumn(val, 2);
+                    Grid.SetColumn(val, compact ? 1 : 2);
                     grid.Children.Add(val);
                 }
 

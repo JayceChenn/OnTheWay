@@ -79,6 +79,8 @@ jobs:
           if (-not (Test-Path "$app/OnTheWay.exe")) { throw 'Desktop entry point missing' }
           powershell.exe -NoProfile -File tests/windows-anchor.ps1 -Executable "$app/OnTheWay.exe"
           if ($LASTEXITCODE) { throw 'Window identity, docking or layout checks failed' }
+          powershell.exe -NoProfile -STA -File tests/windows-modes.ps1 -Executable "$app/OnTheWay.exe"
+          if ($LASTEXITCODE) { throw 'Mode rendering checks failed' }
           New-Item -ItemType Directory -Path "$app/tests" | Out-Null
           Copy-Item tests/windows-desktop.test.mjs "$app/tests/"
           & "$app/runtime/node.exe" --test "$app/tests/windows-desktop.test.mjs"

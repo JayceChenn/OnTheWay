@@ -232,3 +232,20 @@ $d.State.tasks = $testRows
 $win.Refresh()
 Assert-CompanionScroll 230 $true
 Write-Output 'Companion scrollbar appears only on overflow and releases its gutter after resize or task removal.'
+
+# Narrow panels keep the drawing lane below the label, as on macOS.
+$frame.Measure([Windows.Size]::new(245,230))
+$frame.Arrange([Windows.Rect]::new(0,0,245,230))
+$frame.UpdateLayout()
+$first = $rows.Children[0]
+$lane = $first.Children | Where-Object { $_.GetType().Name -eq 'ProgressLane' } | Select-Object -First 1
+if (!$lane -or [Windows.Controls.Grid]::GetRow($lane) -ne 1 -or $lane.ActualWidth -lt $first.ActualWidth - 2) {
+    throw 'Narrow companion should give the Mode its own full-width row'
+}
+$frame.Measure([Windows.Size]::new(382,230))
+$frame.Arrange([Windows.Rect]::new(0,0,382,230))
+$frame.UpdateLayout()
+$lane = $rows.Children[0].Children | Where-Object { $_.GetType().Name -eq 'ProgressLane' } | Select-Object -First 1
+if ([Windows.Controls.Grid]::GetRow($lane) -ne 0 -or [Windows.Controls.Grid]::GetColumn($lane) -ne 1) {
+    throw 'Widening the companion should restore the inline Mode'
+}

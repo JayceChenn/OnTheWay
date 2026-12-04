@@ -121,7 +121,7 @@ OnTheWay 将分散在不同 Agent 中的任务汇总到一个页面，也可以�
 
 ### Windows 安装
 
-**支持 Windows 11（x64、ARM64）。** 从 [Windows 正式版](https://github.com/JayceChenn/OnTheWay/releases/tag/v0.1.0-windows.1) 下载适合本机架构的 ZIP 安装包。
+**支持 Windows 11（x64、ARM64）。** 从 [Windows 正式版](https://github.com/JayceChenn/OnTheWay/releases/tag/v0.1.0-windows.2) 下载适合本机架构的 ZIP 安装包。
 
 <br>
 
@@ -139,7 +139,7 @@ OnTheWay 将分散在不同 Agent 中的任务汇总到一个页面，也可以�
 
 #### 手动安装
 
-1. 在「设置 → 系统 → 系统信息」查看系统类型。打开 [Windows 下载页](https://github.com/JayceChenn/OnTheWay/releases/tag/v0.1.0-windows.1)，Intel 或 AMD 电脑下载 `OnTheWay-0.1.0-Windows-x64.zip`，Arm 电脑下载 `OnTheWay-0.1.0-Windows-arm64.zip`。
+1. 在「设置 → 系统 → 系统信息」查看系统类型。打开 [Windows 下载页](https://github.com/JayceChenn/OnTheWay/releases/tag/v0.1.0-windows.2)，Intel 或 AMD 电脑下载 `OnTheWay-0.1.0-Windows-x64.zip`，Arm 电脑下载 `OnTheWay-0.1.0-Windows-arm64.zip`。
 2. 右键 ZIP，选择「全部解压」，解压到固定文件夹，再双击其中的 `OnTheWay.exe`。
 3. 在应用中选择允许共享任务记录的 Agent。发起任务后即可查看对应浮窗，点击 Windows 通知区域的 OnTheWay 图标可打开主页面。
 
@@ -147,7 +147,7 @@ OnTheWay 将分散在不同 Agent 中的任务汇总到一个页面，也可以�
 
 #### 通过 PowerShell 安装
 
-从 [Windows 下载页](https://github.com/JayceChenn/OnTheWay/releases/tag/v0.1.0-windows.1) 下载对应架构的 ZIP 和 `SHA256SUMS.txt`，放在同一文件夹。在 PowerShell 中运行以下命令，按提示粘贴 ZIP 的完整路径。命令会先校验文件，再安装到当前用户的 `%LOCALAPPDATA%\Programs\OnTheWay`。如果安装目录已存在，命令会在安装前停止。
+从 [Windows 下载页](https://github.com/JayceChenn/OnTheWay/releases/tag/v0.1.0-windows.2) 下载对应架构的 ZIP 和 `SHA256SUMS.txt`，放在同一文件夹。在 PowerShell 中运行以下命令，按提示粘贴 ZIP 的完整路径。命令会先校验文件，再安装到当前用户的 `%LOCALAPPDATA%\Programs\OnTheWay`。如果安装目录已存在，命令会在安装前停止。
 
 ```powershell
 $ErrorActionPreference = 'Stop'
