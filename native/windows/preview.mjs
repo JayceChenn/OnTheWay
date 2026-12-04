@@ -1,9 +1,9 @@
 import { execFile } from 'node:child_process';
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
-import { isAbsolute, join } from 'node:path';
+import { join } from 'node:path';
 import { createInterface } from 'node:readline/promises';
-import { startServer } from '../../src/server.mjs';
+import { startWindowsServer } from './server.mjs';
 import { PLATFORMS } from '../../src/sharing.mjs';
 
 export function parseSelection(answer) {
@@ -16,19 +16,12 @@ export function parseSelection(answer) {
 export async function startPreview(sources, { home = homedir(), env = process.env } = {}) {
   if (!sources.length || !sources.every(id => PLATFORMS.includes(id))) throw new Error('Select an Agent first.');
   const local = env.LOCALAPPDATA || join(home, 'AppData', 'Local');
-  const roaming = env.APPDATA || join(home, 'AppData', 'Roaming');
-  const codex = env.CODEX_HOME && isAbsolute(env.CODEX_HOME) ? env.CODEX_HOME : join(home, '.codex');
   const parent = join(local, 'OnTheWay Preview', 'runtime');
   await mkdir(parent, { recursive: true });
   const dir = await mkdtemp(join(parent, 'session-'));
   try {
     await writeFile(join(dir, 'sharing.json'), JSON.stringify({ version: 1, decided: true, sources }), { mode: 0o600 });
-    const app = await startServer({
-      port: 0, path: join(dir, 'connection.json'),
-      codex: { root: join(codex, 'sessions'), index: join(codex, 'session_index.jsonl') },
-      claude: { root: join(roaming, 'Claude', 'claude-code-sessions'), projects: join(home, '.claude', 'projects') },
-      deepseek: { root: join(home, '.dsh', 'sessions') },
-    });
+    const app = await startWindowsServer(dir, { home, env });
     return { url: app.url, async close() {
       try { await app.close(); } finally { await rm(dir, { recursive: true, force: true }); }
     } };

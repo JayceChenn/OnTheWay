@@ -96,16 +96,24 @@ namespace OnTheWay
             });
         }
 
-        public void Reorder(string id, string from, string to)
+        public bool Reorder(string id, TaskRow dragged, string relativeKey, bool after)
         {
-            var order = Rows(id).Select(t => t.key).ToList();
-            int at = order.IndexOf(to);
-            if (at < 0 || from == to || !order.Remove(from))
-                return;
-            order.Insert(at, from);
+            var current = Rows(id).ToArray();
+            if (!current.Any(t => t.key == dragged.key && t.identity == dragged.identity) || dragged.key == relativeKey)
+                return false;
+            var order = current.Select(t => t.key).ToList();
+            order.Remove(dragged.key);
+            int at = order.IndexOf(relativeKey);
+            if (at < 0) return false;
+            order.Insert(at + (after ? 1 : 0), dragged.key);
+            if (order.SequenceEqual(current.Select(t => t.key))) return false;
+            string[] prior;
+            if (Prefs.order.TryGetValue(id,out prior))
+                order.AddRange(prior.Except(order).ToArray());
             Prefs.order[id] = order.ToArray();
             Files.Save(Prefs);
             UpdateViews();
+            return true;
         }
 
         public void Start(bool background)
@@ -433,6 +441,38 @@ namespace OnTheWay
             Menu();
         }
 
+        public bool Resize(Companion win, System.Drawing.Rectangle start, Anchors.Borders hit, System.Drawing.Point delta, out double offset)
+        {
+            return Anchors.Resize(win, new System.Windows.Interop.WindowInteropHelper(win).Owner, start, hit, delta, out offset);
+        }
+
+        public bool Position(Companion f, string id, IntPtr host, System.Drawing.Point pointer, System.Drawing.Point? grab)
+        {
+            string edge;
+            Prefs.edge.TryGetValue(id, out edge);
+            double fraction, width, offset;
+            if (!Prefs.along.TryGetValue(id, out fraction))
+                fraction = .5;
+            if (!Prefs.widths.TryGetValue(id, out width))
+                width = 382;
+            double height;
+            if (!Prefs.heights.TryGetValue(id, out height))
+                height = f.ContentHeight;
+            string side;
+            double placedOffset;
+            if (!Anchors.Place(f, host, grab.HasValue ? f.PlacedEdge : edge, fraction,
+                Prefs.alongOffset.TryGetValue(id, out offset) ? (double?)offset : null, width, height,
+                pointer, grab, out side, out placedOffset))
+                return false;
+            f.PlacedEdge = side;
+            if (grab.HasValue)
+            {
+                Prefs.edge[id] = side;
+                Prefs.alongOffset[id] = placedOffset;
+            }
+            return true;
+        }
+
         void Follow()
         {
             if (exiting)
@@ -464,15 +504,7 @@ namespace OnTheWay
 
                 if (f.Moving)
                     continue;
-                string edge;
-                if (!Prefs.edge.TryGetValue(id, out edge))
-                    edge = "bottom";
-                double fraction, width;
-                if (!Prefs.along.TryGetValue(id, out fraction))
-                    fraction = .5;
-                if (!Prefs.widths.TryGetValue(id, out width))
-                    width = 382;
-                if (Anchors.Place(f, host, edge, fraction, width, anchors.Values))
+                if (Position(f, id, host, System.Drawing.Point.Empty, null))
                 {
                     if (!f.IsVisible)
                         f.Show();

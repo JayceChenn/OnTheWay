@@ -1,37 +1,7 @@
-import { homedir } from 'node:os';
-import { readdir, stat } from 'node:fs/promises';
-import { isAbsolute, join } from 'node:path';
-import { startServer } from '../../src/server.mjs';
-import { readSharing } from '../../src/sharing.mjs';
+import { startWindowsServer } from './server.mjs';
 
-// Store installations may redirect the same roaming directory under LocalCache.
-// Only probe the named Agent's directories after the user grants it access.
-async function claudeRoot(roaming, local, allowed) {
-  const standard = join(roaming, 'Claude', 'claude-code-sessions');
-  if (!allowed || await stat(standard).then(s => s.isDirectory(), () => false)) return standard;
-  const packages = join(local, 'Packages');
-  const names = await readdir(packages, { withFileTypes: true }).catch(() => []);
-  for (const name of names) {
-    if (!name.isDirectory() || !/^(?:Anthropic(?:PBC)?[.])?Claude_[a-z0-9]+$/i.test(name.name)) continue;
-    const redirected = join(packages, name.name, 'LocalCache', 'Roaming', 'Claude', 'claude-code-sessions');
-    if (await stat(redirected).then(s => s.isDirectory(), () => false)) return redirected;
-  }
-  return standard;
-}
-
-// The Windows host owns consent. This process never grants access itself.
-export async function serve(directory, { home = homedir(), env = process.env } = {}) {
-  const codex = env.CODEX_HOME && isAbsolute(env.CODEX_HOME) ? env.CODEX_HOME : join(home, '.codex');
-  const roaming = env.APPDATA || join(home, 'AppData', 'Roaming');
-  const sharing = await readSharing(join(directory, 'sharing.json'));
-  const local = env.LOCALAPPDATA || join(home, 'AppData', 'Local');
-  const claude = await claudeRoot(roaming, local, sharing.sources.includes('claude'));
-  return startServer({
-    port: 0, path: join(directory, 'connection.json'),
-    codex: { root: join(codex, 'sessions'), index: join(codex, 'session_index.jsonl') },
-    claude: { root: claude, projects: join(home, '.claude', 'projects') },
-    deepseek: { root: join(home, '.dsh', 'sessions') },
-  });
+export function serve(directory, options) {
+  return startWindowsServer(directory, options);
 }
 
 export function visibleTasks(snapshot, previous, now) {

@@ -34,6 +34,8 @@ def build(arch, archive, output_dir, desktop=None):
                             out.write(path, path.relative_to(ROOT))
                 for name in ("LICENSE", "NOTICE", "THIRD_PARTY_NOTICES", "integrations/deepseek/adapter.mjs"):
                     out.write(ROOT / name, name)
+                for module in ("paths.mjs", "server.mjs"):
+                    out.write(ROOT / "native/windows" / module, f"native/windows/{module}")
                 if desktop:
                     out.write(desktop, "OnTheWay.exe")
                     out.write(ROOT / "native/windows/service.mjs", "native/windows/service.mjs")

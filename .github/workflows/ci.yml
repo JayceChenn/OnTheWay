@@ -77,6 +77,8 @@ jobs:
           $app = Join-Path $env:RUNNER_TEMP 'OnTheWay desktop'
           Expand-Archive (Get-ChildItem dist/windows/*.zip).FullName $app
           if (-not (Test-Path "$app/OnTheWay.exe")) { throw 'Desktop entry point missing' }
+          powershell.exe -NoProfile -File tests/windows-anchor.ps1 -Executable "$app/OnTheWay.exe"
+          if ($LASTEXITCODE) { throw 'Window identity, docking or layout checks failed' }
           New-Item -ItemType Directory -Path "$app/tests" | Out-Null
           Copy-Item tests/windows-desktop.test.mjs "$app/tests/"
           & "$app/runtime/node.exe" --test "$app/tests/windows-desktop.test.mjs"

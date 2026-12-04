@@ -191,45 +191,48 @@ namespace OnTheWay
             return b;
         }
 
-        public static void Drag(Desktop d, FrameworkElement view, TaskRow task)
+        // Keep a generous transparent hit area around the small visible thumb.
+        static readonly Style taskScrollbar = (Style)System.Windows.Markup.XamlReader.Parse(@"
+<Style xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' TargetType='ScrollBar'>
+  <Setter Property='Width' Value='12'/>
+  <Setter Property='Template'>
+    <Setter.Value>
+      <ControlTemplate TargetType='ScrollBar'>
+        <Grid Background='Transparent'>
+          <Grid.Resources>
+            <Style TargetType='RepeatButton'>
+              <Setter Property='Focusable' Value='False'/>
+              <Setter Property='Template'><Setter.Value><ControlTemplate TargetType='RepeatButton'><Border Background='Transparent'/></ControlTemplate></Setter.Value></Setter>
+            </Style>
+          </Grid.Resources>
+          <Track Name='PART_Track' Orientation='Vertical' IsDirectionReversed='True'>
+            <Track.DecreaseRepeatButton><RepeatButton Command='ScrollBar.PageUpCommand'/></Track.DecreaseRepeatButton>
+            <Track.IncreaseRepeatButton><RepeatButton Command='ScrollBar.PageDownCommand'/></Track.IncreaseRepeatButton>
+            <Track.Thumb><Thumb MinHeight='22' Focusable='False'>
+              <Thumb.Template><ControlTemplate TargetType='Thumb'>
+                <Grid Background='Transparent'><Border Name='pill' Width='4' CornerRadius='3' Background='#64808080'/></Grid>
+                <ControlTemplate.Triggers>
+                  <Trigger Property='IsMouseOver' Value='True'><Setter TargetName='pill' Property='Background' Value='#A0707070'/></Trigger>
+                  <Trigger Property='IsDragging' Value='True'><Setter TargetName='pill' Property='Background' Value='#C0606060'/></Trigger>
+                </ControlTemplate.Triggers>
+              </ControlTemplate></Thumb.Template>
+            </Thumb></Track.Thumb>
+          </Track>
+        </Grid>
+      </ControlTemplate>
+    </Setter.Value>
+  </Setter>
+</Style>");
+        public static ScrollViewer TaskScroll()
         {
-            var menu = new ContextMenu();
-            var pin = new MenuItem
+            var viewer = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+                HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, CanContentScroll = false };
+            if (!SystemParameters.HighContrast)
             {
-                Header = d.T("置顶", "Move to top")
-            };
-            pin.Click += (s, e) =>
-            {
-                var first = d.Rows(task.source).FirstOrDefault();
-                if (first != null)
-                    d.Reorder(task.source, task.key, first.key);
-            };
-            menu.Items.Add(pin);
-            view.ContextMenu = menu;
-            Point down = new Point();
-            bool armed = false;
-            view.PreviewMouseLeftButtonDown += (s, e) =>
-            {
-                down = e.GetPosition(view);
-                armed = true;
-            };
-            view.MouseMove += (s, e) =>
-            {
-                if (!armed || e.LeftButton != MouseButtonState.Pressed)
-                    return;
-                var p = e.GetPosition(view);
-                if (Math.Abs(p.X - down.X) < SystemParameters.MinimumHorizontalDragDistance && Math.Abs(p.Y - down.Y) < SystemParameters.MinimumVerticalDragDistance)
-                    return;
-                armed = false;
-                DragDrop.DoDragDrop(view, new DataObject("OnTheWay.Task." + task.source, task.key), DragDropEffects.Move);
-            };
-            view.AllowDrop = true;
-            view.Drop += (s, e) =>
-            {
-                var from = e.Data.GetData("OnTheWay.Task." + task.source) as string;
-                if (from != null)
-                    d.Reorder(task.source, from, task.key);
-            };
+                viewer.Resources[typeof(ScrollBar)] = taskScrollbar;
+                viewer.Resources[SystemParameters.VerticalScrollBarWidthKey] = 12.0;
+            }
+            return viewer;
         }
 
         public static Action Animate(Window win, List<ProgressLane> lanes)
@@ -313,10 +316,8 @@ namespace OnTheWay
         {
             Margin = new Thickness(36, 28, 30, 22)
         };
-        readonly ScrollViewer scroll = new ScrollViewer
-        {
-            VerticalScrollBarVisibility = ScrollBarVisibility.Auto
-        };
+        readonly ScrollViewer scroll = Ui.TaskScroll();
+        readonly TaskSorting sorting;
         readonly List<ProgressLane> lanes = new List<ProgressLane>();
         readonly Action syncAnimation;
         public int Page;
@@ -344,7 +345,7 @@ namespace OnTheWay
             Background = Brushes.White;
             FontFamily = new FontFamily("Segoe UI, Microsoft YaHei UI");
             var root = new DockPanel();
-            Content = root;
+            Content = new System.Windows.Documents.AdornerDecorator { Child = root };
             var sidebar = new DockPanel
             {
                 Width = 238,
@@ -367,6 +368,7 @@ namespace OnTheWay
             root.Children.Add(divider);
             root.Children.Add(details);
             scroll.Content = sections;
+            sorting = new TaskSorting(d,scroll,Refresh,this);
             syncAnimation = Ui.Animate(this, lanes);
             Refresh();
         }
@@ -429,6 +431,7 @@ namespace OnTheWay
 
         public void Refresh()
         {
+            if (sorting.DeferRefresh()) return;
             sidebarUpdate();
             double offset = scroll.VerticalOffset;
             sections.Children.Clear();
@@ -676,7 +679,7 @@ namespace OnTheWay
                         Background = Brushes.Transparent,
                         Margin = new Thickness(2, 6, 12, 2)
                     };
-                    Ui.Drag(d, p, task);
+                    sorting.Attach(p, task);
                     sections.Children.Add(p);
                     var top = new DockPanel();
                     p.Children.Add(top);
@@ -700,6 +703,7 @@ namespace OnTheWay
 
     sealed class Companion : Window
     {
+        const double TaskRowHeight = 32;
         readonly Desktop d;
         readonly string id;
         readonly List<ProgressLane> lanes = new List<ProgressLane>();
@@ -707,10 +711,19 @@ namespace OnTheWay
         readonly StackPanel rows = new StackPanel();
         readonly TextBlock title;
         readonly ScrollViewer scroll;
+        readonly TaskSorting sorting;
         readonly Grid body = new Grid();
+        readonly System.Windows.Documents.AdornerDecorator scrollLayer = new System.Windows.Documents.AdornerDecorator();
         readonly Action syncAnimation;
         bool verified, success;
         public bool Moving;
+        public string PlacedEdge;
+        public double ContentHeight = 78;
+        Anchors.Borders resizing;
+        System.Drawing.Rectangle resizeStart;
+        System.Drawing.Point resizePointer;
+        double resizeOffset;
+        bool resized;
         public Companion(Desktop desktop, string source)
         {
             d = desktop;
@@ -724,7 +737,9 @@ namespace OnTheWay
             Background = Brushes.Transparent;
             double w;
             Width = d.Prefs.widths.TryGetValue(id, out w) ? w : 382;
-            MinWidth = 225;
+            MinWidth = 112;
+            MinHeight = 64;
+            MaxHeight = 700;
             MaxWidth = 750;
             Height = 82;
             var frame = Ui.Box(root, Ui.ColorBrush("#F2F2F2"), 10, 8);
@@ -754,61 +769,83 @@ namespace OnTheWay
 
             title = Ui.Text("", 12, true);
             header.Children.Add(title);
+            System.Drawing.Point grab = System.Drawing.Point.Empty, start = System.Drawing.Point.Empty;
+            bool dragged = false;
             header.MouseLeftButtonDown += (s, e) =>
             {
-                if (e.OriginalSource is Button)
+                Anchors.RECT frameRect;
+                var helper = new WindowInteropHelper(this);
+                if (helper.Owner == IntPtr.Zero || !Anchors.GetWindowRect(helper.Handle, out frameRect))
                     return;
-                Moving = true;
-                try
-                {
-                    DragMove();
-                    var owner = new WindowInteropHelper(this).Owner;
-                    if (owner != IntPtr.Zero)
-                    {
-                        string side = Anchors.Nearest(owner);
-                        d.Prefs.edge[id] = side;
-                        d.Prefs.along[id] = Anchors.Fraction(owner, this, side);
-                        Files.Save(d.Prefs);
-                    }
-                }
-                finally
-                {
-                    Moving = false;
-                }
+                start = System.Windows.Forms.Control.MousePosition;
+                grab = new System.Drawing.Point(start.X - frameRect.Left, start.Y - frameRect.Top);
+                dragged = false;
+                Moving = header.CaptureMouse();
+                e.Handled = Moving;
+            };
+            Action placeAtPointer = () =>
+            {
+                var p = System.Windows.Forms.Control.MousePosition;
+                if (!dragged && Math.Abs(p.X - start.X) + Math.Abs(p.Y - start.Y) < 4)
+                    return;
+                if (d.Position(this, id, new WindowInteropHelper(this).Owner, p, grab))
+                    dragged = true;
+            };
+            header.MouseMove += (s, e) =>
+            {
+                if (header.IsMouseCaptured && e.LeftButton == MouseButtonState.Pressed)
+                    placeAtPointer();
+            };
+            header.MouseLeftButtonUp += (s, e) =>
+            {
+                if (!header.IsMouseCaptured) return;
+                placeAtPointer();
+                header.ReleaseMouseCapture();
+            };
+            header.LostMouseCapture += (s, e) =>
+            {
+                if (e.OriginalSource != header)
+                    return;
+                Moving = false;
+                if (dragged)
+                    Files.Save(d.Prefs);
             };
             Grid.SetRow(body, 1);
             root.Children.Add(body);
-            scroll = new ScrollViewer
+            scroll = Ui.TaskScroll();
+            scroll.Padding = new Thickness(0);
+            scroll.BorderThickness = new Thickness(0);
+            scroll.VerticalScrollBarVisibility = ScrollBarVisibility.Disabled;
+            scroll.Content = rows;
+            scrollLayer.Child = scroll;
+            body.SizeChanged += (s, e) => { if (e.HeightChanged) UpdateTaskScrolling(); };
+            sorting = new TaskSorting(d,scroll,Refresh,this);
+            PreviewMouseLeftButtonDown += BeginResize;
+            PreviewMouseMove += UpdateResize;
+            PreviewMouseLeftButtonUp += (s, e) =>
             {
-                Content = rows,
-                VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
-                HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled
+                if (resizing == Anchors.Borders.None) return;
+                e.Handled = true;
+                ReleaseMouseCapture();
             };
-            body.Children.Add(scroll);
-            var grip = new Thumb
+            LostMouseCapture += (s, e) =>
             {
-                Width = 10,
-                Height = 12,
-                HorizontalAlignment = HorizontalAlignment.Right,
-                VerticalAlignment = VerticalAlignment.Bottom,
-                Cursor = Cursors.SizeNWSE,
-                Opacity = .35
-            };
-            Grid.SetRow(grip, 1);
-            root.Children.Add(grip);
-            grip.DragStarted += (s, e) => Moving = true;
-            grip.DragDelta += (s, e) =>
-            {
-                Width = Math.Max(MinWidth, Math.Min(MaxWidth, Width + e.HorizontalChange));
-                Height = Math.Max(76, Math.Min(700, Height + e.VerticalChange));
-            };
-            grip.DragCompleted += (s, e) =>
-            {
+                if (e.OriginalSource != this || resizing == Anchors.Borders.None) return;
+                if (resized)
+                {
+                    if ((resizing & (Anchors.Borders.Left | Anchors.Borders.Right)) != 0)
+                        d.Prefs.widths[id] = Width;
+                    if ((resizing & (Anchors.Borders.Top | Anchors.Borders.Bottom)) != 0)
+                        d.Prefs.heights[id] = Height;
+                    d.Prefs.edge[id] = PlacedEdge;
+                    d.Prefs.alongOffset[id] = resizeOffset;
+                    Files.Save(d.Prefs);
+                }
+                resizing = Anchors.Borders.None;
                 Moving = false;
-                d.Prefs.widths[id] = Width;
-                d.Prefs.heights[id] = Height;
-                Files.Save(d.Prefs);
+                Mouse.UpdateCursor();
             };
+            AddHandler(Mouse.QueryCursorEvent, new QueryCursorEventHandler(ShowResizeCursor), true);
             syncAnimation = Ui.Animate(this, lanes);
             Closing += (s, e) =>
             {
@@ -820,8 +857,70 @@ namespace OnTheWay
             };
         }
 
+        Anchors.Borders BorderAt(Point p)
+        {
+            return Anchors.ResizeBorders(PlacedEdge, p.X, p.Y, ActualWidth, ActualHeight);
+        }
+
+        void ShowResizeCursor(object sender, QueryCursorEventArgs e)
+        {
+            var hit = resizing != Anchors.Borders.None ? resizing : BorderAt(e.GetPosition(this));
+            if (hit == Anchors.Borders.None || (Moving && resizing == Anchors.Borders.None)) return;
+            switch (hit)
+            {
+                case Anchors.Borders.Left:
+                case Anchors.Borders.Right: e.Cursor = Cursors.SizeWE; break;
+                case Anchors.Borders.Top:
+                case Anchors.Borders.Bottom: e.Cursor = Cursors.SizeNS; break;
+                case Anchors.Borders.Top | Anchors.Borders.Left:
+                case Anchors.Borders.Bottom | Anchors.Borders.Right: e.Cursor = Cursors.SizeNWSE; break;
+                default: e.Cursor = Cursors.SizeNESW; break;
+            }
+            e.Handled = true;
+        }
+
+        void BeginResize(object sender, MouseButtonEventArgs e)
+        {
+            var hit = BorderAt(e.GetPosition(this));
+            Anchors.RECT r;
+            if (hit == Anchors.Borders.None || !Anchors.GetWindowRect(new WindowInteropHelper(this).Handle, out r) || !CaptureMouse())
+                return;
+            resizing = hit;
+            Moving = true;
+            resized = false;
+            resizeStart = System.Drawing.Rectangle.FromLTRB(r.Left,r.Top,r.Right,r.Bottom);
+            resizePointer = System.Windows.Forms.Control.MousePosition;
+            e.Handled = true;
+        }
+
+        void UpdateResize(object sender, MouseEventArgs e)
+        {
+            if (resizing == Anchors.Borders.None || !IsMouseCaptured) return;
+            var p = System.Windows.Forms.Control.MousePosition;
+            var delta = new System.Drawing.Point(p.X - resizePointer.X, p.Y - resizePointer.Y);
+            if (delta.X == 0 && delta.Y == 0 && !resized) return;
+            double offset;
+            if (d.Resize(this, resizeStart, resizing, delta, out offset))
+            {
+                resized = true;
+                resizeOffset = offset;
+            }
+            e.Handled = true;
+        }
+
+        void UpdateTaskScrolling()
+        {
+            // Compare the rows and their viewport in physical pixels, including at fractional DPI.
+            double scale = VisualTreeHelper.GetDpi(body).DpiScaleY;
+            bool overflows = Math.Round(rows.Children.Count * TaskRowHeight * scale) > Math.Round(body.ActualHeight * scale);
+            var visibility = overflows ? ScrollBarVisibility.Auto : ScrollBarVisibility.Disabled;
+            if (scroll.VerticalScrollBarVisibility != visibility)
+                scroll.VerticalScrollBarVisibility = visibility;
+        }
+
         public void Refresh()
         {
+            if (sorting.DeferRefresh()) return;
             var tasks = d.Rows(id).ToArray();
             title.Text = Files.Name(id) + " · " + Ui.Count(d, tasks.Length);
             Source source;
@@ -845,29 +944,35 @@ namespace OnTheWay
 
             rows.Children.Clear();
             lanes.Clear();
-            body.Children.Clear();
-            double savedHeight;
-            Height = d.Prefs.heights.TryGetValue(id, out savedHeight) ? savedHeight : 46 + Math.Max(1, Math.Min(tasks.Length, 8)) * 32;
+            ContentHeight = 46 + Math.Max(1, Math.Min(tasks.Length, 8)) * TaskRowHeight;
             if (!verified || success)
             {
+                body.Children.Clear();
                 body.Children.Add(Ui.Loading(d, success, success ? 1 : source == null ? .35 : Math.Max(.12, source.progress)));
                 syncAnimation();
                 return;
             }
 
-            body.Children.Add(scroll);
             if (tasks.Length == 0)
             {
+                body.Children.Clear();
                 var t = Ui.Text(d.T("暂无进行中的任务", "No active tasks"), 12, false, Ui.Gray);
                 t.HorizontalAlignment = HorizontalAlignment.Center;
-                rows.Children.Add(t);
+                body.Children.Add(t);
+                syncAnimation();
+                return;
             }
 
+            if (scrollLayer.Parent != body)
+            {
+                body.Children.Clear();
+                body.Children.Add(scrollLayer);
+            }
             foreach (var task in tasks)
             {
                 var grid = new Grid
                 {
-                    Height = 32,
+                    Height = TaskRowHeight,
                     Background = Brushes.Transparent,
                     Margin = new Thickness(3, 0, 5, 0)
                 };
@@ -902,10 +1007,11 @@ namespace OnTheWay
                     grid.Children.Add(val);
                 }
 
-                Ui.Drag(d, grid, task);
+                sorting.Attach(grid, task);
                 rows.Children.Add(grid);
             }
 
+            UpdateTaskScrolling();
             syncAnimation();
         }
     }

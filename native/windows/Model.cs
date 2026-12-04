@@ -38,6 +38,7 @@ namespace OnTheWay
         public Dictionary<string, string> edge = new Dictionary<string, string>();
         public Dictionary<string, double> widths = new Dictionary<string, double>();
         public Dictionary<string, double> heights = new Dictionary<string, double>();
+        public Dictionary<string, double> alongOffset = new Dictionary<string, double>();
         public Dictionary<string, double> along = new Dictionary<string, double>();
     }
 

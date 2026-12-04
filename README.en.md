@@ -61,7 +61,7 @@ These four GIFs show the app in use with demo tasks and accelerated progress. Ea
 
 ## Quick start
 
-**Apple Silicon Mac running macOS 13.5 or later, or Windows 11 (x64 or ARM64).**
+**Supported systems** · Apple Silicon Mac running macOS 13.5 or later, and Windows 11 (x64 or ARM64). The macOS download is public. Windows packages are currently available in a GitHub release draft.
 
 <br>
 
@@ -79,7 +79,9 @@ I will confirm task-sharing permissions myself in the app. Do not authorize task
 
 ### Install manually
 
-1. Download OnTheWay from [Releases](https://github.com/JayceChenn/OnTheWay/releases). On macOS, drag the app into Applications. On Windows, download the ZIP for your system architecture, extract the entire archive to a permanent folder and open `OnTheWay.exe`.
+1. Choose the package for your operating system.
+   - **macOS** — Download the disk image from [Releases](https://github.com/JayceChenn/OnTheWay/releases), open it, and drag OnTheWay into Applications.
+   - **Windows 11** — Collaborators with repository write access can download the ZIP from the Windows Desktop release draft. Choose `OnTheWay-0.1.0-Windows-x64.zip` for Intel or AMD, or `OnTheWay-0.1.0-Windows-arm64.zip` for Arm. To check, open **Settings → System → About → System type**. Extract the entire ZIP to a permanent folder and double-click `OnTheWay.exe`.
 2. Open the app and choose which Agents may share task information.
 3. Start a task in an authorized Agent and view its progress in the dashboard or companion window.
 
@@ -227,6 +229,8 @@ No. Both close and minimize hide that companion window while the app continues i
 **Does it support Windows or terminal-based Agents?**
 
 OnTheWay supports Codex, Code tasks in Claude desktop, and DeepSeek Harness on macOS and Windows. Companion windows attach to the corresponding desktop app.
+
+After you grant access, the Windows app checks your default session folders and absolute paths set in `CODEX_HOME`, `CLAUDE_CONFIG_DIR`, and `DSH_HOME`. If the preferred folder has no sessions, it checks the other known locations. Each session appears once. Claude Desktop’s Microsoft Store session folders are also supported.
 
 <br>
 
