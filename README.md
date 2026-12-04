@@ -8,7 +8,7 @@
 
 ### 让等待有迹可循。
 
-为 macOS 和 Windows 上 Codex、Claude 和 DeepSeek Harness 的任务处理实现进度可视化。<br>
+为你电脑上 Codex、Claude 和 DeepSeek Harness 的任务处理实现进度可视化。<br>
 无论是短时对话还是长时任务，用户都能随时通过本工具直观地了解到Agent的任务处理进度与推进状态。
 
 **多 Agent 并行 · 原生桌面浮窗 · 七款进度条 Mode · 本机处理 · 无额外 Token 消耗**
