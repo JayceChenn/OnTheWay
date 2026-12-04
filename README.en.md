@@ -8,7 +8,7 @@
 
 ### See progress while you wait.
 
-Visualize task progress in Codex, Claude, and DeepSeek Harness on macOS.<br>
+Visualize task progress in Codex, Claude, and DeepSeek Harness on macOS and Windows.<br>
 Whether it is a quick conversation or a long-running task, OnTheWay lets you see how your Agent's work is progressing at any time.
 
 **Multiple Agents · Native companion windows · Seven progress bar Modes · Local processing · No extra token usage**
@@ -61,13 +61,13 @@ These four GIFs show the app in use with demo tasks and accelerated progress. Ea
 
 ## Quick start
 
-**Apple Silicon Mac with macOS 13.5 or later.**
+**Supported systems** · Apple Silicon Mac running macOS 13.5 or later, and Windows 11 (x64 or ARM64). The macOS download is public. Windows packages are currently available in a GitHub release draft.
 
 <br>
 
 ### Ask your Agent to install it
 
-Copy this prompt into **Codex, Claude, or DeepSeek Harness** with permission to operate on your Mac. Your Agent can install the app and guide you through setup:
+Copy this prompt into **Codex, Claude, or DeepSeek Harness** with permission to operate on your computer. Your Agent can install the app and guide you through setup:
 
 ```text
 Please install OnTheWay from its official repository: https://github.com/JayceChenn/OnTheWay.
@@ -79,19 +79,21 @@ I will confirm task-sharing permissions myself in the app. Do not authorize task
 
 ### Install manually
 
-1. Download OnTheWay from [Releases](https://github.com/JayceChenn/OnTheWay/releases) and drag it into Applications.
+1. Choose the package for your operating system.
+   - **macOS** — Download the disk image from [Releases](https://github.com/JayceChenn/OnTheWay/releases), open it, and drag OnTheWay into Applications.
+   - **Windows 11** — Collaborators with repository write access can download the ZIP from the Windows Desktop release draft. Choose `OnTheWay-0.1.0-Windows-x64.zip` for Intel or AMD, or `OnTheWay-0.1.0-Windows-arm64.zip` for Arm. To check, open **Settings → System → About → System type**. Extract the entire ZIP to a permanent folder and double-click `OnTheWay.exe`.
 2. Open the app and choose which Agents may share task information.
 3. Start a task in an authorized Agent and view its progress in the dashboard or companion window.
 
 The runtime and built-in Modes are included. No Node.js installation, MCP configuration, or API key is required.
 
-Click the Dock icon to open the dashboard. Use the menu bar to select Agents, switch Modes, and show or hide companion windows.
+Click the macOS Dock icon or Windows notification-area icon to open the dashboard. Use the macOS menu bar or Windows tray menu to select Agents, switch Modes, and show or hide companion windows.
 
 <br>
 
 ### Install from Terminal
 
-Copy this command into Terminal to download the latest published release, verify it, install it in `~/Applications`, and open the app. No administrator password, Homebrew, or Node.js is required. Existing installations are left unchanged.
+On macOS, copy this command into Terminal to download the latest published release, verify it, install it in `~/Applications`, and open the app. No administrator password, Homebrew, or Node.js is required. Existing installations are left unchanged.
 
 ```sh
 (
@@ -226,7 +228,9 @@ No. Both close and minimize hide that companion window while the app continues i
 
 **Does it support Windows or terminal-based Agents?**
 
-OnTheWay currently targets macOS desktop apps: Codex, Code tasks in the Claude desktop app, and DeepSeek Harness. There is no Windows version or terminal-window attachment support at present.
+OnTheWay supports Codex, Code tasks in Claude desktop, and DeepSeek Harness on macOS and Windows. Companion windows attach to the corresponding desktop app.
+
+After you grant access, the Windows app checks your default session folders and absolute paths set in `CODEX_HOME`, `CLAUDE_CONFIG_DIR`, and `DSH_HOME`. If the preferred folder has no sessions, it checks the other known locations. Each session appears once. Claude Desktop’s Microsoft Store session folders are also supported.
 
 <br>
 
